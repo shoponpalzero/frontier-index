@@ -52,7 +52,7 @@ HF_MODELS_URL = (
     "?sort=trendingScore&direction=-1&limit=25"
     "&expand[]=safetensors&expand[]=gguf&expand[]=tags&expand[]=downloads&expand[]=likes"
 )
-AA_LLMS_URL = "https://artificialanalysis.ai/api/v2/data/llms/models"
+AA_LLMS_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 
 CATEGORIES_MAP = {
     "coding-agents": "Coding & Autonomous Agents",
@@ -261,14 +261,27 @@ def harvest_artificial_analysis(client: httpx.Client) -> Tuple[Optional[Dict[str
     if not api_key:
         return None, "ARTIFICIAL_ANALYSIS_API_KEY not set (optional free key; skipped cleanly)"
 
-    raw = _http_get_json(client, AA_LLMS_URL, headers={"x-api-key": api_key})
-    rows = raw.get("data", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    raw = _http_get_json(
+        client,
+        AA_LLMS_URL,
+        headers={"x-api-key": api_key, "Accept": "application/json"},
+    )
+    if isinstance(raw, list):
+        rows = raw
+    elif isinstance(raw, dict):
+        rows = raw.get("data") or raw.get("models") or raw.get("items") or []
+    else:
+        rows = []
 
     models: Dict[str, Dict[str, Any]] = {}
     # Keep top 45 by intelligence index to keep snapshot compact
     def _intel(r: Dict[str, Any]) -> float:
         ev = r.get("evaluations") or {}
-        val = ev.get("artificial_analysis_intelligence_index")
+        val = (
+            ev.get("artificial_analysis_intelligence_index")
+            or r.get("intelligence_index")
+            or r.get("aa_intelligence_index")
+        )
         try:
             return float(val) if val is not None else -1.0
         except (TypeError, ValueError):
@@ -280,13 +293,15 @@ def harvest_artificial_analysis(client: httpx.Client) -> Tuple[Optional[Dict[str
             continue
         ev = r.get("evaluations") or {}
         pr = r.get("pricing") or {}
+        creator_obj = r.get("model_creator") or r.get("creator") or {}
+        creator_name = creator_obj.get("name") if isinstance(creator_obj, dict) else str(creator_obj)
         models[slug] = {
             "name": sanitize_untrusted_text(r.get("name") or slug, 80),
-            "creator": sanitize_untrusted_text((r.get("model_creator") or {}).get("name") or "", 40),
-            "intel": ev.get("artificial_analysis_intelligence_index"),
-            "coding": ev.get("artificial_analysis_coding_index"),
-            "math": ev.get("artificial_analysis_math_index"),
-            "blendedPrice1m": pr.get("price_1m_blended_3_to_1"),
+            "creator": sanitize_untrusted_text(creator_name or "", 40),
+            "intel": ev.get("artificial_analysis_intelligence_index") or r.get("intelligence_index"),
+            "coding": ev.get("artificial_analysis_coding_index") or r.get("coding_index"),
+            "math": ev.get("artificial_analysis_math_index") or r.get("math_index"),
+            "blendedPrice1m": pr.get("price_1m_blended_3_to_1") or r.get("price_1m_blended_3_to_1"),
             "tps": r.get("median_output_tokens_per_second"),
             "ttft": r.get("median_time_to_first_token_seconds"),
             "url": "https://artificialanalysis.ai/models",
@@ -511,56 +526,60 @@ def call_gemini_json(
 
     from google import genai  # Deferred import so unit tests/harvest work offline
 
-    client = genai.Client(http_options={"timeout": 60_000})
-    models_to_try = [model] if model == fallback_model else [model, fallback_model]
+    # Disable long internal SDK retry loops so 429 quota limits fail over immediately
+    client = genai.Client(http_options={"timeout": 45_000, "retry_options": {"attempts": 1}})
+    candidates: List[str] = []
+    for m in (model, fallback_model, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-helium", "gemini-4-hydrogen"):
+        if m and m not in candidates:
+            candidates.append(m)
+
+    # Try grounded search on primary model first, then fast-failover to JSON-only across free-tier models
+    plan: List[Tuple[str, bool]] = []
+    if enable_google_search:
+        plan.append((candidates[0], True))
+    for m in candidates:
+        plan.append((m, False))
+
     last_err: Optional[Exception] = None
+    for candidate_model, use_search in plan:
+        try:
+            t0 = time.monotonic()
+            print(
+                f"[GEMINI] calling model={candidate_model} search={use_search}",
+                flush=True,
+            )
+            kwargs: Dict[str, Any] = {
+                "model": candidate_model,
+                "input": prompt,
+                "generation_config": {"thinking_level": "low"},
+                "response_format": {
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": json_schema,
+                },
+            }
+            if use_search:
+                kwargs["tools"] = [{"type": "google_search"}]
 
-    # Try with requested search mode first; if grounded+JSON fails, fall back cleanly to JSON-only
-    search_modes = [True, False] if enable_google_search else [False]
-
-    for use_search in search_modes:
-        for candidate_model in models_to_try:
-            for attempt in range(2):
-                try:
-                    t0 = time.monotonic()
-                    print(
-                        f"[GEMINI] calling model={candidate_model} search={use_search} attempt={attempt + 1}",
-                        flush=True,
-                    )
-                    kwargs: Dict[str, Any] = {
-                        "model": candidate_model,
-                        "input": prompt,
-                        "generation_config": {"thinking_level": "low"},
-                        "response_format": {
-                            "type": "text",
-                            "mime_type": "application/json",
-                            "schema": json_schema,
-                        },
-                    }
-                    if use_search:
-                        kwargs["tools"] = [{"type": "google_search"}]
-
-                    interaction = client.interactions.create(**kwargs)
-                    raw_text = _extract_interaction_text(interaction)
-                    elapsed = time.monotonic() - t0
-                    print(
-                        f"[GEMINI OK] model={candidate_model} search={use_search} elapsed={elapsed:.1f}s",
-                        flush=True,
-                    )
-                    cleaned = raw_text.strip()
-                    if cleaned.startswith("```"):
-                        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
-                    return json.loads(cleaned)
-                except Exception as exc:
-                    last_err = exc
-                    print(
-                        f"[GEMINI WARN] model={candidate_model} search={use_search} attempt={attempt + 1} err={str(exc)[:220]}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
-                    if attempt < 1:
-                        time.sleep(2)
-    raise RuntimeError(f"Gemini call failed on models {models_to_try}: {last_err}")
+            interaction = client.interactions.create(**kwargs)
+            raw_text = _extract_interaction_text(interaction)
+            elapsed = time.monotonic() - t0
+            print(
+                f"[GEMINI OK] model={candidate_model} search={use_search} elapsed={elapsed:.1f}s",
+                flush=True,
+            )
+            cleaned = raw_text.strip()
+            if cleaned.startswith("```"):
+                cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
+            return json.loads(cleaned)
+        except Exception as exc:
+            last_err = exc
+            print(
+                f"[GEMINI WARN] model={candidate_model} search={use_search} err={str(exc)[:300]}",
+                file=sys.stderr,
+                flush=True,
+            )
+    raise RuntimeError(f"Gemini call failed across fallback chain {candidates}: {last_err}")
 
 
 # ---------------------------------------------------------------------------
@@ -864,6 +883,8 @@ def run_synthesize(
     snapshot, diff_14d, health = run_harvest(data_dir, snap_anchor_path, http_client=http_client)
     health["lastPipeline"] = "synthesize-biweekly"
     aa_count = len((snapshot.get("sources") or {}).get("artificial_analysis", {}).get("llmModels", {}))
+    if health["degradedSources"]:
+        print(f"[SYNTH DEGRADED] {json.dumps(health['degradedSources'])}", file=sys.stderr, flush=True)
     print(
         f"[SYNTH HARVEST] status={health['status']} aa_models={aa_count} "
         f"deltas_14d={diff_14d['totalDeltaCount']} degraded={len(health['degradedSources'])}",
