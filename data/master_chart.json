@@ -1,0 +1,702 @@
+{
+  "schemaVersion": "2.0",
+  "lastUpdated": "2026-12-25",
+  "categories": [
+    {
+      "id": "coding-agents",
+      "category": "Coding & Autonomous Agents",
+      "shortLabel": "Coding & Agents",
+      "priority": "P1 Core",
+      "scoringProfile": "technical",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6 (max)",
+          "provider": "Anthropic",
+          "specialty": "Multi-file repo engineering, system architecture & CLI agents",
+          "compositeScore": 94.2,
+          "breakdown": { "objective": 96, "elo": 95, "efficiency": 82, "adoption": 95 },
+          "keyMetric": "Top AA v5.1 & Terminal-Bench 4.1",
+          "unitCost": "High ($10-$30/complex agent task)",
+          "speed": "Deliberate (Max Reasoning)",
+          "sourceUrl": "https://artificialanalysis.ai/models"
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6.3 Astra (max)",
+          "provider": "OpenAI",
+          "specialty": "Complex debugging, algorithmic synthesis & Terminal-Bench 4.1 execution",
+          "compositeScore": 93.1,
+          "breakdown": { "objective": 95, "elo": 93, "efficiency": 84, "adoption": 94 },
+          "keyMetric": "~61 AA v5.1 / Top Codex CLI",
+          "unitCost": "High (Flagship Reasoning)",
+          "speed": "Moderate-Fast",
+          "sourceUrl": "https://www.tbench.ai"
+        },
+        {
+          "rank": 3,
+          "name": "Claude Sonnet 5.6 (max)",
+          "provider": "Anthropic",
+          "specialty": "Fast daily coding, PR reviews & high-accuracy refactoring",
+          "compositeScore": 90.4,
+          "breakdown": { "objective": 91, "elo": 90, "efficiency": 89, "adoption": 91 },
+          "keyMetric": "~59 AA v5.1 / High Spend Share",
+          "unitCost": "Mid-High (Balanced Flagship)",
+          "speed": "Fast",
+          "sourceUrl": "https://openrouter.ai/rankings"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "provider": "OpenRouter (:free)",
+        "specialty": "Frontier-scale 550B MoE (55B active) with 1M context for free code scaffolding",
+        "quota": "20 RPM / 50 RPD free (1,000 RPD w/ $10 credit)",
+        "clientSafe": "Caution Verify ZDR",
+        "score": 81.5
+      },
+      "ultraCheapPrivateApi": {
+        "model": "DeepSeek-V4.1-Flash / Qwen4-35B-A3B",
+        "provider": "Private ZDR API (OpenRouter / Direct)",
+        "specialty": "High-volume code drafts, boilerplate generation & looping agent retries",
+        "unitCost": "Pennies per 1M tokens",
+        "clientSafe": "Yes ZDR",
+        "score": 85.8
+      },
+      "localGpuOpenWeight": {
+        "model": "Qwen4-35B-A3B (Q4_K_M GGUF)",
+        "hfRepo": "Qwen/Qwen4-35B-A3B",
+        "license": "Open Weights (Apache-style)",
+        "vramTier": "24GB Prosumer",
+        "vramNote": "~20-24GB VRAM quantized (3B active MoE runs ultra-fast locally)",
+        "runtime": "Ollama / llama.cpp / LM Studio",
+        "specialty": "Private offline coding assistant with low active compute footprint",
+        "score": 83.4
+      },
+      "twoTierRecipe": {
+        "draftStep": "Generate tests, scaffolding & initial diffs with DeepSeek-V4.1-Flash or Qwen4-35B-A3B",
+        "expertStep": "Review architecture, edge cases & final merge with Claude Opus 5.6 or GPT-6.3 Astra",
+        "estimatedSavings": "70-85% lower API cost vs. flagship-only runs"
+      },
+      "pros": [
+        "Verified on private repo benchmarks (FrontierCode-AA 2.0) and Docker CLI execution (Terminal-Bench 4.1)",
+        "Clear 70-85% cost reduction when routing boilerplate to DeepSeek-V4.1-Flash or Qwen4-35B-A3B"
+      ],
+      "cons": [
+        "Max-reasoning modes can burn $10-$30+ on long multi-hour autonomous debugging loops",
+        "Free :free endpoints enforce strict 20 RPM / 50 RPD ceilings without enterprise SLA"
+      ],
+      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "Hugging Face Hub"]
+    },
+    {
+      "id": "text-copywriting",
+      "category": "Text, Copywriting & Reasoning",
+      "shortLabel": "Text & Reasoning",
+      "priority": "P1 Core",
+      "scoringProfile": "technical",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6 / Fable 5.2",
+          "provider": "Anthropic",
+          "specialty": "Nuanced brand voice, persuasive copywriting & deep multi-step reasoning",
+          "compositeScore": 94.6,
+          "breakdown": { "objective": 96, "elo": 96, "efficiency": 83, "adoption": 95 },
+          "keyMetric": "~62 AA Intelligence v5.1",
+          "unitCost": "High ($15-$30/intensive eval)",
+          "speed": "Deliberate",
+          "sourceUrl": "https://artificialanalysis.ai/models"
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "specialty": "Analytical synthesis, structured strategy briefs & broad factual accuracy",
+          "compositeScore": 93.4,
+          "breakdown": { "objective": 95, "elo": 94, "efficiency": 85, "adoption": 93 },
+          "keyMetric": "~61 AA Intelligence v5.1",
+          "unitCost": "High",
+          "speed": "Moderate-Fast",
+          "sourceUrl": "https://lmarena.ai"
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 (Neon / Carbon)",
+          "provider": "Google",
+          "specialty": "Long-context research synthesis, multimodal grounding & strict verification",
+          "compositeScore": 91.8,
+          "breakdown": { "objective": 93, "elo": 92, "efficiency": 89, "adoption": 89 },
+          "keyMetric": "1M+ Context / Top Multimodal Grounding",
+          "unitCost": "Mid-High",
+          "speed": "Fast (Neon) / Thorough (Carbon)",
+          "sourceUrl": "https://lmarena.ai"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "z-ai/glm-5.3:free & meta/muse-ember-1.1:free",
+        "provider": "OpenRouter (:free)",
+        "specialty": "1M+ context text drafting, long-document summaries & structured outlines at $0",
+        "quota": "20 RPM / 50 RPD free (1,000 RPD w/ $10 credit)",
+        "clientSafe": "Caution Verify ZDR",
+        "score": 82.0
+      },
+      "ultraCheapPrivateApi": {
+        "model": "DeepSeek-V4.1-Flash / Meta Muse Glimmer 1.5",
+        "provider": "Private ZDR API (OpenRouter / Direct)",
+        "specialty": "Bulk research summaries, content outlines & social draft variations",
+        "unitCost": "Ultra-low (<$0.20/1M blended)",
+        "clientSafe": "Yes ZDR",
+        "score": 86.2
+      },
+      "localGpuOpenWeight": {
+        "model": "Meta Muse Glimmer 1.5 (<40B) / Gemma 4 31B",
+        "hfRepo": "google/gemma-4-31b-it",
+        "license": "Open Weights",
+        "vramTier": "24GB Prosumer",
+        "vramNote": "Muse Glimmer 1.5 leads all <40B open models (AA v5.1 score 31); Gemma 4 26B-A4B fits <=16GB",
+        "runtime": "Ollama / LM Studio / vLLM",
+        "specialty": "Highest local intelligence-per-GB for private offline drafting & research",
+        "score": 84.1
+      },
+      "twoTierRecipe": {
+        "draftStep": "Summarize research docs & create 5 rough angles via DeepSeek-V4.1-Flash or Muse Glimmer 1.5",
+        "expertStep": "Rewrite final client copy & sharpen hooks with Claude Fable 5.2 / Opus 5.6",
+        "estimatedSavings": "75-90% lower token cost on content workflows"
+      },
+      "pros": [
+        "Style-Controlled LMArena Elo strips out verbose fluff to surface true writing quality",
+        "1M+ context windows available across both flagship and :free open-weight tiers"
+      ],
+      "cons": [
+        "Hidden reasoning-token inflation significantly raises True Cost-per-Task on max tiers",
+        "Free API tiers are unsafe for confidential client briefs unless ZDR is verified"
+      ],
+      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "Hugging Face Hub"]
+    },
+    {
+      "id": "web-ui-3d",
+      "category": "Website, UI/UX & 3D Web Design",
+      "shortLabel": "Web, UI & 3D",
+      "priority": "P1 Core",
+      "scoringProfile": "creative",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra (max/xhigh)",
+          "provider": "OpenAI",
+          "specialty": "Semantic HTML, pixel-tight layout precision & interactive Three.js / WebGL 3D canvases",
+          "compositeScore": 93.8,
+          "breakdown": { "elo": 96, "objective": 94, "efficiency": 86, "adoption": 94 },
+          "keyMetric": "1370-1430+ DesignArena Web & 3D Elo",
+          "unitCost": "High",
+          "speed": "Moderate-Fast",
+          "sourceUrl": "https://designarena.ai"
+        },
+        {
+          "rank": 2,
+          "name": "Claude Opus 5.5 / Fable 5.2",
+          "provider": "Anthropic",
+          "specialty": "Typography hierarchy, clean Tailwind CSS craft & high-taste frontend UX",
+          "compositeScore": 92.5,
+          "breakdown": { "elo": 95, "objective": 92, "efficiency": 85, "adoption": 93 },
+          "keyMetric": "Top DesignArena UI & LMArena WebDev",
+          "unitCost": "High",
+          "speed": "Moderate",
+          "sourceUrl": "https://designarena.ai"
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 (Neon) / Muse Wonder",
+          "provider": "Google / Meta",
+          "specialty": "Rapid interactive dashboards, landing pages & responsive UI component systems",
+          "compositeScore": 89.7,
+          "breakdown": { "elo": 91, "objective": 89, "efficiency": 90, "adoption": 85 },
+          "keyMetric": "Top-Tier DesignArena Component Elo",
+          "unitCost": "Mid",
+          "speed": "Fast",
+          "sourceUrl": "https://designarena.ai"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "meta/muse-ember-1.1:free + Lovable / Magic Patterns",
+        "provider": "OpenRouter (:free) / Freemium Builders",
+        "specialty": "Free HTML/CSS wireframing & rapid interactive UI prototyping",
+        "quota": "OpenRouter 50 RPD / Freemium daily prompt limits",
+        "clientSafe": "Caution Verify ZDR",
+        "score": 80.2
+      },
+      "ultraCheapPrivateApi": {
+        "model": "Qwen4-35B-A3B / DeepSeek-V4.1-Flash",
+        "provider": "Private ZDR API",
+        "specialty": "Fast semantic HTML, CSS token scaffolding & responsive grid boilerplate",
+        "unitCost": "Pennies per full page scaffold",
+        "clientSafe": "Yes ZDR",
+        "score": 83.5
+      },
+      "localGpuOpenWeight": {
+        "model": "Qwen4-35B-A3B / Gemma 4 26B-A4B",
+        "hfRepo": "Qwen/Qwen4-35B-A3B",
+        "license": "Open Weights",
+        "vramTier": "16GB-24GB Consumer",
+        "vramNote": "Gemma 4 26B-A4B (4B active) runs smoothly on 16GB VRAM with vision screenshot input",
+        "runtime": "Ollama / LM Studio",
+        "specialty": "Offline screenshot-to-HTML drafts & private client component prototyping",
+        "score": 80.9
+      },
+      "twoTierRecipe": {
+        "draftStep": "Scaffold data schemas, responsive grids & boilerplate via Qwen4-35B-A3B or DeepSeek-V4.1-Flash",
+        "expertStep": "Elevate visual hierarchy, micro-interactions & Three.js scenes with GPT-6.3 Astra or Claude Fable",
+        "estimatedSavings": "65-80% faster & cheaper UI iteration cycles"
+      },
+      "pros": [
+        "DesignArena judges real rendered websites, mobile apps, slides & 3D canvases—not just raw code",
+        "Strong builder ecosystem (Replit Design Mode, Lovable, Magic Patterns) for rapid client demos"
+      ],
+      "cons": [
+        "Complex multi-page production apps still need iterative human visual verification",
+        "Open-weight models lag flagships on subtle typography & bespoke motion polish"
+      ],
+      "sources": ["DesignArena", "LMArena", "Artificial Analysis"]
+    },
+    {
+      "id": "image-generation",
+      "category": "Image Generation & Editing",
+      "shortLabel": "Image Gen & Edit",
+      "priority": "P1 Core",
+      "scoringProfile": "creative",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "GPT-Image-2.6 Sunburst (Max)",
+          "provider": "OpenAI",
+          "specialty": "Strict multi-object prompt adherence, legible typography & commercial photorealism",
+          "compositeScore": 94.1,
+          "breakdown": { "elo": 97, "objective": 95, "efficiency": 82, "adoption": 94 },
+          "keyMetric": "#1 AA Image Arena & LMArena Image",
+          "unitCost": "Premium per 1K images",
+          "speed": "Moderate",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards"
+        },
+        {
+          "rank": 2,
+          "name": "Nano Banana 3 / Nano Banana Pro",
+          "provider": "Google",
+          "specialty": "Fast high-fidelity generation & versatile single/multi-image conversational editing",
+          "compositeScore": 92.6,
+          "breakdown": { "elo": 94, "objective": 92, "efficiency": 91, "adoption": 90 },
+          "keyMetric": "Top OpenRouter Image Usage & Speed",
+          "unitCost": "Mid (High Speed/Cost Ratio)",
+          "speed": "Very Fast",
+          "sourceUrl": "https://openrouter.ai/models"
+        },
+        {
+          "rank": 3,
+          "name": "FLUX.2 [max] / FLUX 3",
+          "provider": "Black Forest Labs",
+          "specialty": "Fine material textures, structural anatomy & consistent commercial art direction",
+          "compositeScore": 91.2,
+          "breakdown": { "elo": 92, "objective": 91, "efficiency": 89, "adoption": 91 },
+          "keyMetric": "Top Texture & Brand-Consistency Elo",
+          "unitCost": "Mid-Low via fal.ai",
+          "speed": "Fast",
+          "sourceUrl": "https://fal.ai/models"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "Gemini / Nano Banana (AI Studio / Web Free Tier)",
+        "provider": "Google (Freemium)",
+        "specialty": "Zero-cost concept art, thumbnail mockups & quick image edits",
+        "quota": "Daily capped freemium credits (no unlimited free batch API)",
+        "clientSafe": "Paid for Commercial",
+        "score": 83.0
+      },
+      "ultraCheapPrivateApi": {
+        "model": "FLUX Open Variants / Qwen Image via fal.ai",
+        "provider": "fal.ai Serverless GPU",
+        "specialty": "Pennies-per-image private batch generation, text-in-image & custom brand LoRAs",
+        "unitCost": "~$0.003-$0.025 per image",
+        "clientSafe": "Yes ZDR",
+        "score": 88.4
+      },
+      "localGpuOpenWeight": {
+        "model": "FLUX.1 / FLUX.2 Open & Qwen Image (FP8/GGUF)",
+        "hfRepo": "black-forest-labs/FLUX.1-dev",
+        "license": "Open Weights (Check commercial license per variant)",
+        "vramTier": "12GB-24GB Consumer",
+        "vramNote": "FP8 / NF4 quants run on 12-16GB VRAM; full precision & ControlNet ideal on 24GB",
+        "runtime": "ComfyUI / Forge",
+        "specialty": "Unlimited $0 offline renders, custom brand LoRAs & exact ControlNet composition",
+        "score": 87.6
+      },
+      "twoTierRecipe": {
+        "draftStep": "Explore 20+ thumbnail/ad compositions on fal.ai FLUX (~$0.01/img) or Nano Banana",
+        "expertStep": "Render final hero typography & photorealistic client deliverable on GPT-Image-2.6 or FLUX 3",
+        "estimatedSavings": "75%+ savings on creative exploration rounds"
+      },
+      "pros": [
+        "Artificial Analysis pairs blind human Elo directly with price-per-1,000 images and latency",
+        "fal.ai provides instant private API access to open FLUX & Qwen Image LoRAs without owning a GPU"
+      ],
+      "cons": [
+        "No unlimited $0 Cloud API exists for automated high-res batch production",
+        "Local ComfyUI LoRA workflows require >=12-24GB VRAM for comfortable iteration speed"
+      ],
+      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "fal.ai"]
+    },
+    {
+      "id": "video-generation",
+      "category": "Video Generation (T2V & I2V)",
+      "shortLabel": "Video Generation",
+      "priority": "P1 Core",
+      "scoringProfile": "creative",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Kling 4.5 Preview",
+          "provider": "KlingAI",
+          "specialty": "Cinematic photorealism, camera choreography & top blind-Elo T2V + I2V fidelity",
+          "compositeScore": 93.7,
+          "breakdown": { "elo": 97, "objective": 93, "efficiency": 85, "adoption": 92 },
+          "keyMetric": "#1 AA Video Arena (~1269 T2V / ~1246 I2V Elo)",
+          "unitCost": "Premium per 5-10s clip",
+          "speed": "Moderate",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards"
+        },
+        {
+          "rank": 2,
+          "name": "Muse Video 2 (Meta)",
+          "provider": "Meta",
+          "specialty": "Top real-world OpenRouter production volume, smooth motion & consistent physics",
+          "compositeScore": 92.4,
+          "breakdown": { "elo": 95, "objective": 91, "efficiency": 86, "adoption": 95 },
+          "keyMetric": "#1 OpenRouter Video Usage (~1262 T2V Elo)",
+          "unitCost": "Mid-High via OpenRouter",
+          "speed": "Moderate-Fast",
+          "sourceUrl": "https://openrouter.ai/models?output_modalities=video"
+        },
+        {
+          "rank": 3,
+          "name": "PixVerse V7 / Wan 3.0 / Veo 3.1",
+          "provider": "PixVerse / Alibaba / Google",
+          "specialty": "Top I2V adherence (PixVerse), fast scaling (Wan 3.0) & synchronized native audio (Veo 3.1)",
+          "compositeScore": 90.1,
+          "breakdown": { "elo": 91, "objective": 90, "efficiency": 89, "adoption": 88 },
+          "keyMetric": "~1208 Elo (PixVerse) / Top 3 OpenRouter (Wan/Veo)",
+          "unitCost": "Mid (Fast/Lite tiers available)",
+          "speed": "Fast (Veo Lite / Wan)",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "PixVerse / Kling / Veo Web Free Credits",
+        "provider": "Freemium Platforms",
+        "specialty": "Testing motion prompts & shot framing before spending API credits",
+        "quota": "Tightly capped daily web credits (often watermarked)",
+        "clientSafe": "Paid for Commercial",
+        "score": 74.5
+      },
+      "ultraCheapPrivateApi": {
+        "model": "Wan 3.0 / Lightricks LTX-2.5 via fal.ai",
+        "provider": "fal.ai Serverless GPU",
+        "specialty": "Low-cost private API for rapid B-roll drafts, storyboards & social cutaways",
+        "unitCost": "Fraction of flagship per-second clip cost",
+        "clientSafe": "Yes ZDR",
+        "score": 86.7
+      },
+      "localGpuOpenWeight": {
+        "model": "Lightricks LTX-2.5 / Wan 3.0 Open Weights",
+        "hfRepo": "Lightricks/LTX-2.5",
+        "license": "Open Weights",
+        "vramTier": "24GB Prosumer",
+        "vramNote": "LTX-2.5 optimized for fast consumer/prosumer GPU renders (16-24GB VRAM quantized)",
+        "runtime": "ComfyUI / Diffusers",
+        "specialty": "Local offline B-roll & animatic generation at $0 marginal clip cost",
+        "score": 84.9
+      },
+      "twoTierRecipe": {
+        "draftStep": "Generate 720p B-roll & timing tests with LTX-2.5 or Wan 3.0 on fal.ai",
+        "expertStep": "Render hero shots with Kling 4.5 / Muse Video 2 and upscale winning clips 5x via FLUX Video Upscale V2",
+        "estimatedSavings": "60-75% lower video generation burn"
+      },
+      "pros": [
+        "Combining AA Video Arena Elo + VBench 16 technical metrics eliminates flicker-prone hype models",
+        "Native audio synchronization (Veo 3.1 / modern T2V) removes separate foley steps"
+      ],
+      "cons": [
+        "Highest per-asset API cost of any modality; free tiers are watermarked and non-commercial",
+        "Local video generation demands 16-24GB+ VRAM and slow render times on consumer hardware"
+      ],
+      "sources": ["Artificial Analysis", "OpenRouter", "VBench", "fal.ai"]
+    },
+    {
+      "id": "voice-tts",
+      "category": "Voice Generation (TTS)",
+      "shortLabel": "Voice & TTS",
+      "priority": "P2 Support",
+      "scoringProfile": "creative",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Qwen-Audio-3.1-TTS-Plus",
+          "provider": "Alibaba",
+          "specialty": "Human-like vocal naturalness & top Provider Voice Arena Elo",
+          "compositeScore": 93.2,
+          "breakdown": { "elo": 97, "objective": 91, "efficiency": 88, "adoption": 88 },
+          "keyMetric": "#1 AA TTS Arena (~1365 Elo)",
+          "unitCost": "Low-Mid per 1M chars",
+          "speed": "Fast",
+          "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+        },
+        {
+          "rank": 2,
+          "name": "ElevenLabs Eleven v4 / v4 Turbo",
+          "provider": "ElevenLabs",
+          "specialty": "Expressive voice acting, emotional control, dubbing & creator studio polish",
+          "compositeScore": 92.3,
+          "breakdown": { "elo": 95, "objective": 92, "efficiency": 84, "adoption": 96 },
+          "keyMetric": "~1347 Elo / Industry Creator Standard",
+          "unitCost": "Premium",
+          "speed": "Very Fast (Turbo)",
+          "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+        },
+        {
+          "rank": 3,
+          "name": "Mistral Voxtral 3.1 TTS",
+          "provider": "Mistral",
+          "specialty": "Crisp multilingual narration & low-latency conversational synthesis",
+          "compositeScore": 90.6,
+          "breakdown": { "elo": 94, "objective": 90, "efficiency": 89, "adoption": 81 },
+          "keyMetric": "~1344 Elo (Dec 2026 Release)",
+          "unitCost": "Low-Mid",
+          "speed": "Very Fast",
+          "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "ElevenLabs / Cartesia Freemium Tiers",
+        "provider": "Freemium APIs",
+        "specialty": "Short voiceover tests & prototyping before paid production",
+        "quota": "Monthly character caps (non-commercial on free plan)",
+        "clientSafe": "Paid for Commercial",
+        "score": 78.0
+      },
+      "ultraCheapPrivateApi": {
+        "model": "Fish Audio S3 Pro / Resemble Chatterbox",
+        "provider": "Private Cloud API / OpenRouter Audio",
+        "specialty": "95.8% pronunciation robustness on brand names & ultra-cheap multilingual voiceovers",
+        "unitCost": "Low per 1M characters",
+        "clientSafe": "Yes ZDR",
+        "score": 90.4
+      },
+      "localGpuOpenWeight": {
+        "model": "Fish Audio S3 Pro / Chatterbox Turbo",
+        "hfRepo": "ResembleAI/chatterbox",
+        "license": "Open Weights",
+        "vramTier": "<=16GB Consumer",
+        "vramNote": "Runs comfortably on 6-12GB consumer GPUs faster than real-time",
+        "runtime": "PyTorch / Local FastAPI / ComfyUI",
+        "specialty": "Unlimited $0 local voiceovers & zero-shot cloning with near-flagship Elo (~1340)",
+        "score": 89.2
+      },
+      "twoTierRecipe": {
+        "draftStep": "Generate script pacing & timing scratch tracks with Chatterbox or Fish Audio S3 Pro",
+        "expertStep": "Render final expressive commercial narration on Qwen-Audio-3.1-TTS-Plus or Eleven v4",
+        "estimatedSavings": "70-85% lower audio character spend"
+      },
+      "pros": [
+        "Open-weight hosted TTS (Fish Audio S3 Pro) now matches top proprietary voices on both Elo and pronunciation",
+        "Controlled Voice Arena prevents providers from gaming scores with cherry-picked demo voices"
+      ],
+      "cons": [
+        "Commercial voice-cloning rights require careful license checks on free/freemium tiers",
+        "Streaming TTFA latency varies significantly across providers for live voice agents"
+      ],
+      "sources": ["Artificial Analysis", "OpenRouter", "Hugging Face Hub"]
+    },
+    {
+      "id": "stt-transcription",
+      "category": "Transcription (STT) & Diarization",
+      "shortLabel": "STT & Audio",
+      "priority": "P2 Support",
+      "scoringProfile": "stt",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Fun-Realtime-ASR-preview",
+          "provider": "Alibaba / FunAudio",
+          "specialty": "Lowest batch Word Error Rate across multi-accent real-world audio",
+          "compositeScore": 93.5,
+          "breakdown": { "objective": 97, "elo": 0, "efficiency": 90, "adoption": 88 },
+          "keyMetric": "~1.67% AA-WER (Category Leader)",
+          "unitCost": "Very Low per audio hour",
+          "speed": "Very Fast",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-text"
+        },
+        {
+          "rank": 2,
+          "name": "Scribe v3 / MAI-Transcribe-2.5",
+          "provider": "ElevenLabs / Microsoft",
+          "specialty": "Production subtitles, noisy podcasts & multi-accent client recordings",
+          "compositeScore": 91.9,
+          "breakdown": { "objective": 94, "elo": 0, "efficiency": 89, "adoption": 90 },
+          "keyMetric": "~1.9-2.0% AA-WER",
+          "unitCost": "Low",
+          "speed": "Fast",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-text"
+        },
+        {
+          "rank": 3,
+          "name": "Mistral Voxtral Small Transcribe 3.1",
+          "provider": "Mistral",
+          "specialty": "Fast transcription bundled with strong multi-speaker separation",
+          "compositeScore": 90.3,
+          "breakdown": { "objective": 91, "elo": 0, "efficiency": 91, "adoption": 87 },
+          "keyMetric": "Top-Tier WER + #2 Diarization",
+          "unitCost": "Very Low",
+          "speed": "Ultra-Fast",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-text"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "Groq Whisper / Hugging Face Spaces ASR",
+        "provider": "Groq Free Tier / HF",
+        "specialty": "Instant free transcription for non-confidential YouTube & social clips",
+        "quota": "Capped free audio minutes per day",
+        "clientSafe": "Non-NDA Only",
+        "score": 81.8
+      },
+      "ultraCheapPrivateApi": {
+        "model": "Salesforce SOV-Transcribe-1 / Whisper via fal.ai",
+        "provider": "fal.ai Serverless GPU",
+        "specialty": "Private batch captions & interview transcripts at fractions of a cent per minute",
+        "unitCost": "<$0.005 per audio minute",
+        "clientSafe": "Yes ZDR",
+        "score": 89.6
+      },
+      "localGpuOpenWeight": {
+        "model": "Salesforce SOV-Transcribe-1 / Whisper Large v3 Turbo",
+        "hfRepo": "openai/whisper-large-v3-turbo",
+        "license": "Open Weights (MIT / Apache)",
+        "vramTier": "<=8GB Consumer",
+        "vramNote": "Runs locally even on modest 6-8GB GPUs (or fast CPU) at ~2.17% WER",
+        "runtime": "faster-whisper / whisper.cpp",
+        "specialty": "100% private offline transcription for NDA client meetings & video shoots",
+        "score": 88.9
+      },
+      "twoTierRecipe": {
+        "draftStep": "Auto-transcribe raw footage at pennies/hour via SOV-Transcribe-1 or Whisper on fal.ai",
+        "expertStep": "Run NVIDIA Nemotron 3.5 Transcribe when exact multi-speaker diarization (3.6% WDER) is required",
+        "estimatedSavings": "90%+ cheaper than manual captioning services"
+      },
+      "pros": [
+        "Objective AA-WER and WDER diarization leave zero ambiguity about accuracy",
+        "Extremely affordable even on private zero-data-retention cloud APIs"
+      ],
+      "cons": [
+        "Streaming vs. batch endpoints behave differently—always match mode to live vs. post-production",
+        "Free hosted Whisper endpoints should never be used for confidential client calls"
+      ],
+      "sources": ["Artificial Analysis", "Hugging Face Hub", "fal.ai"]
+    },
+    {
+      "id": "bulk-automation",
+      "category": "Bulk Automation & Low-Cost Backend",
+      "shortLabel": "Bulk & Free Backend",
+      "priority": "P2 Support",
+      "scoringProfile": "bulk",
+      "confidence": "High",
+      "lastVerified": "2026-12-25",
+      "podium": [
+        {
+          "rank": 1,
+          "name": "DeepSeek-V4.1-Flash",
+          "provider": "DeepSeek",
+          "specialty": "Lowest blended cost for high-volume classification, scraping, JSON & agent loops",
+          "compositeScore": 93.4,
+          "breakdown": { "efficiency": 97, "objective": 88, "adoption": 95, "elo": 0 },
+          "keyMetric": "Top OpenRouter Token Share & HF Trending",
+          "unitCost": "Ultra-Low (Pennies/1M tokens)",
+          "speed": "Very Fast",
+          "sourceUrl": "https://openrouter.ai/rankings"
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6 Luna / Gemini 4 Hydrogen",
+          "provider": "OpenAI / Google",
+          "specialty": "Fastest Time-per-Task & high-reliability routine agent tool execution",
+          "compositeScore": 92.1,
+          "breakdown": { "efficiency": 95, "objective": 92, "adoption": 88, "elo": 0 },
+          "keyMetric": "Lowest AA Time-per-Task Leader",
+          "unitCost": "Low",
+          "speed": "Ultra-Fast",
+          "sourceUrl": "https://artificialanalysis.ai/models"
+        },
+        {
+          "rank": 3,
+          "name": "Qwen4-35B-A3B / Nemotron 3 Nano",
+          "provider": "Alibaba / NVIDIA",
+          "specialty": "Lowest Time-to-First-Token latency & crisp structured data extraction",
+          "compositeScore": 89.8,
+          "breakdown": { "efficiency": 94, "objective": 87, "adoption": 87, "elo": 0 },
+          "keyMetric": "Lowest TTFT Latency Tier",
+          "unitCost": "Ultra-Low",
+          "speed": "Instant TTFT",
+          "sourceUrl": "https://artificialanalysis.ai/models"
+        }
+      ],
+      "freeCloudApi": {
+        "model": "openrouter/free & nvidia/nemotron-3.5-lightning:free",
+        "provider": "OpenRouter (:free)",
+        "specialty": "1M-context free text automation & automatic free-model fallback routing",
+        "quota": "20 RPM / 50 RPD free (1,000 RPD once $10 lifetime credit added)",
+        "clientSafe": "Non-NDA Only",
+        "score": 84.5
+      },
+      "ultraCheapPrivateApi": {
+        "model": "DeepSeek-V4.1-Flash / Gemma 4 26B-A4B (ZDR API)",
+        "provider": "Private Cloud API",
+        "specialty": "Production-grade client pipelines with strict SLA & zero training retention",
+        "unitCost": "<$0.15/1M tokens",
+        "clientSafe": "Yes ZDR",
+        "score": 92.0
+      },
+      "localGpuOpenWeight": {
+        "model": "Liquid LFM-3-1.7B / Gemma 4 26B-A4B (Q4)",
+        "hfRepo": "google/gemma-4-26b-a4b-it",
+        "license": "Open Weights",
+        "vramTier": "<=8GB-16GB Consumer",
+        "vramNote": "LFM-3-1.7B runs on virtually any laptop/CPU; Gemma 4 26B-A4B fits 16GB GPU with 262K ctx",
+        "runtime": "Ollama / llama.cpp",
+        "specialty": "Zero-cost offline tagging, formatting & local file triage",
+        "score": 87.1
+      },
+      "twoTierRecipe": {
+        "draftStep": "Run 90% of scraping, tagging, cleaning & chunking through DeepSeek-V4.1-Flash or :free routes",
+        "expertStep": "Escalate only the final 10% synthesis/judgment calls to Claude Opus 5.6 or GPT-6.3 Astra",
+        "estimatedSavings": "80-92% total pipeline cost reduction"
+      },
+      "pros": [
+        "OpenRouter BYOK-capped volume proves massive real-world production reliability",
+        "Adding a one-time $10 OpenRouter credit unlocks 1,000 free RPD across :free routes"
+      ],
+      "cons": [
+        "Free endpoints lack guaranteed uptime SLAs for live client-facing webhooks",
+        "Ultra-small models need strict JSON schemas or they drift on multi-step prompts"
+      ],
+      "sources": ["OpenRouter", "Artificial Analysis", "Hugging Face Hub"]
+    }
+  ]
+}

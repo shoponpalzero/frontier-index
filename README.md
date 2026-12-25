@@ -1,0 +1,42 @@
+# Frontier Pulse
+
+**Live Dashboard:** [https://shoponpalzero.github.io/frontier-pulse/](https://shoponpalzero.github.io/frontier-pulse/)
+
+Data-backed, autonomously updated AI model intelligence across **8 high-data-coverage categories** and **4 deployment tracks**:
+1. **Flagship Top 3** (max quality & reliability)
+2. **Free Cloud API / Freemium** (`$0` experimentation & prototyping)
+3. **Ultra-Cheap Private Cloud API (ZDR)** (pennies/1M tokens or per-run serverless GPUs for client-safe pipelines)
+4. **Local GPU Open-Weight** (exact VRAM tier, license & runtime for offline execution)
+
+Plus **Two-Tier Workflow Recipes** (draft cheap -> polish with flagship), **Unique Niche Specialists**, **3-Day Future-Watch Signals**, and a **Recently Replaced Models Log**.
+
+## Autonomous Architecture (v2.1 Hardened)
+
+- **3-Day Scout (`.github/workflows/scout-3day.yml`):** Harvests sanctioned `$0` APIs (**OpenRouter `/api/v1/models`**, **Hugging Face `/api/models?expand[]`**, **Artificial Analysis Free API v2**), runs a zero-token 0-delta no-op check, classifies genuine deltas with Gemini (`google-genai` Interactions API), verifies strict JSON schema + URL provenance via `scripts/audit_json.py`, and commits autonomously to `main`.
+- **Biweekly Synthesizer (`.github/workflows/synthesize-biweekly.yml`):** Runs on **Day 14 & Day 28**, evaluates pending JSON inbox signals + 14-day cumulative diffs with Google Search grounding for non-API arenas (LMArena, DesignArena, VBench), computes **all 100-point modality-aware composite scores deterministically in Python**, enforces strict Replacement Gates (`>= +3.0 pts` with non-overlapping 95% CI or 2-run stability, OR `+/-1.5 pts` with `>= 35%` cost reduction / `>= 2x` speed, OR availability break), logs displaced models to `data/replaced_log.json`, and commits autonomously to `main`.
+
+## Required GitHub Repository Secrets
+
+Go to **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Required? | Where to Get It (Free) |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | **Required** | [Google AI Studio](https://aistudio.google.com/apikey) |
+| `ARTIFICIAL_ANALYSIS_API_KEY` | Recommended (Free 1,000 req/day) | [Artificial Analysis API](https://artificialanalysis.ai) |
+| `HF_TOKEN` | Optional (Free read token) | [Hugging Face Settings → Tokens](https://huggingface.co/settings/tokens) |
+
+Optional **Repository Variables** (swap models anytime without editing code):
+- `GEMINI_SCOUT_MODEL` (default: `gemini-3.5-flash-lite`)
+- `GEMINI_SYNTH_MODEL` (default: `gemini-helium`)
+
+## Local CLI & Tests
+
+```bash
+pip install -r requirements.txt
+pytest -q
+python scripts/audit_json.py --mode all
+python scripts/pulse_cli.py harvest
+```
+
+## Data Sources & Attribution
+Benchmark data sourced from [Artificial Analysis](https://artificialanalysis.ai), [OpenRouter](https://openrouter.ai), [Hugging Face Hub](https://huggingface.co), [LMArena](https://lmarena.ai), [DesignArena](https://designarena.ai), [fal.ai](https://fal.ai), and [VBench](https://huggingface.co/spaces/Vchitect/VBench_Leaderboard).

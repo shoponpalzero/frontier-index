@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""
+Hermetic Unit Tests for Frontier Pulse v2.1 Backend CLI & Auditor.
+Works with both `python -m unittest discover -s tests` and `pytest`.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import MagicMock
+
+import httpx
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import audit_json  # noqa: E402
+import pulse_cli  # noqa: E402
+
+
+class TestScoringAndGates(unittest.TestCase):
+    def setUp(self) -> None:
+        self.meta = json.loads((REPO_ROOT / "data" / "meta.json").read_text(encoding="utf-8"))
+
+    def test_deterministic_composite_scores_all_4_profiles(self) -> None:
+        # Technical: 45% obj, 35% elo, 10% eff, 10% adopt
+        self.assertEqual(
+            audit_json.compute_composite_score(
+                {"objective": 90, "elo": 80, "efficiency": 70, "adoption": 60},
+                "technical",
+                self.meta,
+            ),
+            81.5,
+        )
+        # Creative: 50% elo, 25% obj, 15% eff, 10% adopt
+        self.assertEqual(
+            audit_json.compute_composite_score(
+                {"objective": 80, "elo": 90, "efficiency": 70, "adoption": 60},
+                "creative",
+                self.meta,
+            ),
+            81.5,
+        )
+        # STT: 55% obj, 0% elo, 25% eff, 20% adopt (elo ignored)
+        self.assertEqual(
+            audit_json.compute_composite_score(
+                {"objective": 96, "elo": 10, "efficiency": 88, "adoption": 85},
+                "stt",
+                self.meta,
+            ),
+            91.8,
+        )
+        # Bulk: 40% eff, 35% obj, 25% adopt, 0% elo
+        self.assertEqual(
+            audit_json.compute_composite_score(
+                {"efficiency": 95, "objective": 88, "adoption": 92, "elo": 0},
+                "bulk",
+                self.meta,
+            ),
+            91.8,
+        )
+
+    def test_replacement_gate_blocks_noise_approves_stat_and_efficiency(self) -> None:
+        # +1.2 pt noise must be blocked
+        ok, _ = audit_json.evaluate_replacement(incumbent_score=91.0, challenger_score=92.2)
+        self.assertFalse(ok)
+
+        # +3.5 pt with overlapping CI must be blocked
+        ok, _ = audit_json.evaluate_replacement(
+            incumbent_score=90.0,
+            challenger_score=93.5,
+            incumbent_ci_high=1355,
+            challenger_ci_low=1350,
+        )
+        self.assertFalse(ok)
+
+        # +3.5 pt with non-overlapping CI must pass
+        ok, msg = audit_json.evaluate_replacement(
+            incumbent_score=90.0,
+            challenger_score=93.5,
+            incumbent_ci_high=1345,
+            challenger_ci_low=1352,
+        )
+        self.assertTrue(ok)
+        self.assertIn("Statistical Win", msg)
+
+        # +3.5 pt without CI requires 2 consecutive runs
+        ok1, _ = audit_json.evaluate_replacement(
+            incumbent_score=90.0, challenger_score=93.5, consecutive_runs_ahead=1
+        )
+        ok2, _ = audit_json.evaluate_replacement(
+            incumbent_score=90.0, challenger_score=93.5, consecutive_runs_ahead=2
+        )
+        self.assertFalse(ok1)
+        self.assertTrue(ok2)
+
+        # Efficiency knockout: -1.0 pt (within +/-1.5) + 40% cheaper passes
+        ok_eff, msg_eff = audit_json.evaluate_replacement(
+            incumbent_score=92.0, challenger_score=91.0, cost_reduction_pct=40.0
+        )
+        self.assertTrue(ok_eff)
+        self.assertIn("Efficiency Knockout", msg_eff)
+
+        # Availability break always passes
+        ok_avail, _ = audit_json.evaluate_replacement(
+            incumbent_score=94.0, challenger_score=88.0, incumbent_unavailable=True
+        )
+        self.assertTrue(ok_avail)
+
+
+class TestHarvestSafetyAndProvenance(unittest.TestCase):
+    def test_openrouter_minus_one_sentinel_guard(self) -> None:
+        self.assertIsNone(pulse_cli.safe_price_per_1m("-1"))
+        self.assertIsNone(pulse_cli.safe_price_per_1m(-1))
+        self.assertIsNone(pulse_cli.safe_price_per_1m(None))
+        self.assertIsNone(pulse_cli.safe_price_per_1m("invalid"))
+        self.assertEqual(pulse_cli.safe_price_per_1m("0"), 0.0)
+        self.assertEqual(pulse_cli.safe_price_per_1m("0.00000025"), 0.25)
+
+    def test_url_provenance_rejects_phishing_and_injection(self) -> None:
+        self.assertTrue(audit_json.is_url_allowed("https://openrouter.ai/models"))
+        self.assertTrue(audit_json.is_url_allowed("https://huggingface.co/Qwen/Qwen4-35B-A3B"))
+        self.assertTrue(audit_json.is_url_allowed("https://artificialanalysis.ai/models"))
+        self.assertFalse(audit_json.is_url_allowed("https://evil-phishing.example.com/openrouter.ai"))
+        self.assertFalse(audit_json.is_url_allowed("javascript:alert(1)"))
+        self.assertFalse(audit_json.is_url_allowed("http://openrouter.ai/models"))
+
+    def test_canonical_repo_data_passes_audit(self) -> None:
+        errors = audit_json.audit_data_dir(REPO_ROOT / "data", mode="all")
+        self.assertEqual(errors, [], f"Repo data failed audit: {errors}")
+
+    def test_degraded_source_preserves_previous_slice_and_prevents_false_removals(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "data"
+            data_dir.mkdir()
+            prev_snap = {
+                "schemaVersion": "2.1",
+                "capturedAt": "2026-12-22T00:00:00Z",
+                "sources": {
+                    "openrouter": {
+                        "totalCatalogCount": 1,
+                        "freeCount": 1,
+                        "freeModels": {"acme/free-model:free": {"id": "acme/free-model:free", "name": "Free", "url": "https://openrouter.ai/acme/free-model:free"}},
+                        "recentModels": {},
+                    },
+                    "huggingface": {"trendingModels": {"org/m1": {"id": "org/m1"}}},
+                },
+            }
+            snap_path = data_dir / "snapshot_prev.json"
+            snap_path.write_text(json.dumps(prev_snap), encoding="utf-8")
+
+            # Mock client: OpenRouter 503 fails, Hugging Face succeeds identically
+            def handler(request: httpx.Request) -> httpx.Response:
+                if "openrouter.ai" in str(request.url):
+                    return httpx.Response(503, text="Service Unavailable")
+                if "huggingface.co" in str(request.url):
+                    return httpx.Response(200, json=[{"id": "org/m1", "likes": 100, "downloads": 500, "tags": []}])
+                return httpx.Response(404)
+
+            with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+                snap, diff, health = pulse_cli.run_harvest(data_dir, snap_path, http_client=client)
+
+            self.assertEqual(health["status"], "degraded")
+            self.assertEqual(health["degradedSources"][0]["source"], "openrouter")
+            self.assertIn("acme/free-model:free", snap["sources"]["openrouter"]["freeModels"])
+            self.assertEqual(diff["removedFreeModels"], [])
+
+
+class TestEndToEndPipelines(unittest.TestCase):
+    def _make_temp_repo(self) -> Path:
+        tmp = Path(tempfile.mkdtemp(prefix="fp_test_"))
+        shutil.copytree(REPO_ROOT / "data", tmp / "data")
+        (tmp / "reports").mkdir(exist_ok=True)
+        return tmp
+
+    def test_scout_zero_delta_skips_gemini_call(self) -> None:
+        tmp = self._make_temp_repo()
+        try:
+            snap_payload = {
+                "schemaVersion": "2.1",
+                "capturedAt": "2026-12-25T00:00:00Z",
+                "sources": {
+                    "openrouter": {
+                        "totalCatalogCount": 1,
+                        "freeCount": 1,
+                        "freeModels": {"acme/demo:free": {"id": "acme/demo:free", "name": "Demo", "created": 100, "ctx": 32000, "prompt1m": 0.0, "completion1m": 0.0, "isFree": True, "out": ["text"], "url": "https://openrouter.ai/acme/demo:free"}},
+                        "recentModels": {"acme/demo:free": {"id": "acme/demo:free", "name": "Demo", "created": 100, "ctx": 32000, "prompt1m": 0.0, "completion1m": 0.0, "isFree": True, "out": ["text"], "url": "https://openrouter.ai/acme/demo:free"}},
+                    },
+                    "huggingface": {
+                        "trendingModels": {"org/m1": {"id": "org/m1", "pipeline": "text-generation", "likes": 10, "downloads": 50, "paramsB": 7.0, "hasGguf": True, "license": "apache-2.0", "url": "https://huggingface.co/org/m1"}}
+                    },
+                },
+            }
+            (tmp / "data" / "snapshot_prev.json").write_text(json.dumps(snap_payload), encoding="utf-8")
+
+            def handler(request: httpx.Request) -> httpx.Response:
+                if "openrouter.ai" in str(request.url):
+                    return httpx.Response(200, json={"data": [{"id": "acme/demo:free", "name": "Demo", "created": 100, "context_length": 32000, "pricing": {"prompt": "0", "completion": "0"}, "architecture": {"output_modalities": ["text"]}}]})
+                if "huggingface.co" in str(request.url):
+                    return httpx.Response(200, json=[{"id": "org/m1", "pipeline_tag": "text-generation", "likes": 10, "downloads": 50, "safetensors": {"total": 7_000_000_000}, "tags": ["gguf", "license:apache-2.0"]}])
+                return httpx.Response(404)
+
+            gemini_spy = MagicMock(side_effect=AssertionError("Gemini MUST NOT be called on 0-delta!"))
+            with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+                rc = pulse_cli.run_scout(tmp, http_client=client, gemini_caller=gemini_spy)
+
+            self.assertEqual(rc, 0)
+            gemini_spy.assert_not_called()
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_synthesize_drains_pending_inbox_preserves_future_watch_and_enforces_gates(self) -> None:
+        tmp = self._make_temp_repo()
+        try:
+            # Seed anchor so 0 API deltas don't block pending inbox processing
+            (tmp / "data" / "snapshot_anchor.json").write_text(
+                json.dumps({"schemaVersion": "2.1", "capturedAt": "2026-12-11T00:00:00Z", "sources": {"openrouter": {"freeModels": {}, "recentModels": {}}, "huggingface": {"trendingModels": {}}}}),
+                encoding="utf-8",
+            )
+
+            def handler(request: httpx.Request) -> httpx.Response:
+                if "openrouter.ai" in str(request.url):
+                    return httpx.Response(200, json={"data": []})
+                if "huggingface.co" in str(request.url):
+                    return httpx.Response(200, json=[])
+                return httpx.Response(404)
+
+            # Gemini proposes 2 replacements:
+            # 1) Rank 3 coding-agents: +4.5 pts w/ non-overlapping CI -> SHOULD PROMOTE
+            # 2) Rank 1 coding-agents: +1.0 pt noise -> SHOULD BE BLOCKED
+            mock_synth = {
+                "proposals": [
+                    {
+                        "categoryId": "coding-agents",
+                        "targetRank": 3,
+                        "modelName": "Mistral NemoChonk Flash",
+                        "provider": "Mistral",
+                        "specialty": "Fast sparse MoE repo refactoring & CLI synthesis",
+                        "breakdown": {"objective": 96, "elo": 95, "efficiency": 94, "adoption": 92},
+                        "keyMetric": "~62 AA v5.1 / 24B Active MoE",
+                        "unitCost": "Low-Mid",
+                        "speed": "Very Fast",
+                        "sourceUrl": "https://artificialanalysis.ai/models",
+                        "incumbentCiHigh": 1340,
+                        "challengerCiLow": 1365,
+                        "consecutiveRunsAhead": 2,
+                        "costReductionPct": 40.0,
+                        "speedMultiplier": 1.8,
+                        "incumbentUnavailable": False,
+                        "evidenceNote": "Outscored Claude Sonnet 5.6 across AA v5.1 and LMArena Coding.",
+                    },
+                    {
+                        "categoryId": "coding-agents",
+                        "targetRank": 1,
+                        "modelName": "Tiny Noise Challenger",
+                        "provider": "TestLab",
+                        "specialty": "Small noisy bump",
+                        "breakdown": {"objective": 97, "elo": 95, "efficiency": 83, "adoption": 95},
+                        "keyMetric": "Marginal +0.5 pt",
+                        "unitCost": "High",
+                        "speed": "Moderate",
+                        "sourceUrl": "https://artificialanalysis.ai/models",
+                        "incumbentCiHigh": None,
+                        "challengerCiLow": None,
+                        "consecutiveRunsAhead": 1,
+                        "costReductionPct": 5.0,
+                        "speedMultiplier": 1.0,
+                        "incumbentUnavailable": False,
+                        "evidenceNote": "Minor fluctuation.",
+                    },
+                ],
+                "dismissedSignalIds": ["sig-2026-12-25-voxtral31"],
+            }
+
+            with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+                rc = pulse_cli.run_synthesize(
+                    tmp,
+                    http_client=client,
+                    gemini_caller=lambda **_: json.dumps(mock_synth),
+                )
+
+            self.assertEqual(rc, 0)
+            chart = json.loads((tmp / "data" / "master_chart.json").read_text(encoding="utf-8"))
+            coding = next(c for c in chart["categories"] if c["id"] == "coding-agents")
+            # Rank 1 MUST remain Claude Opus 5.6 (noise blocked)
+            self.assertEqual(coding["podium"][0]["name"], "Claude Opus 5.6 (max)")
+            # Rank 3 MUST be promoted to Mistral NemoChonk Flash with Python-calculated score 95.1
+            self.assertEqual(coding["podium"][2]["name"], "Mistral NemoChonk Flash")
+            self.assertEqual(coding["podium"][2]["compositeScore"], 95.1)
+
+            # Replaced log MUST record displaced rank 3
+            rep = json.loads((tmp / "data" / "replaced_log.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(rep["entries"]), 1)
+            self.assertEqual(rep["entries"][0]["replacedModel"], "Claude Sonnet 5.6 (max)")
+            self.assertEqual(rep["entries"][0]["replacedBy"], "Mistral NemoChonk Flash")
+
+            # Inbox MUST retain Future-Watch and archive processed Inbox Pending Merge items
+            inbox = json.loads((tmp / "data" / "scout_inbox.json").read_text(encoding="utf-8"))
+            statuses = {s["status"] for s in inbox["signals"]}
+            self.assertEqual(statuses, {"Future-Watch"})
+            self.assertEqual(len(inbox["signals"]), 2)
+            self.assertGreaterEqual(len(inbox.get("archivedSignals", [])), 2)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,111 @@
+{
+  "appName": "Frontier Pulse",
+  "slug": "frontier-pulse",
+  "version": "2.0.0",
+  "tagline": "Data-backed AI model rankings across Flagship, Free Cloud API, Ultra-Cheap Private API, and Local GPU tracks.",
+  "lastScoutDate": "2026-12-25",
+  "lastChartMergeDate": "2026-12-25",
+  "nextMergeDate": "2027-01-14",
+  "cadence": {
+    "scout": "Every 3 days",
+    "synthesizer": "Day 14 & Day 28 (Twice Monthly)"
+  },
+  "coreSources": [
+    {
+      "id": "artificial-analysis",
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models",
+      "role": "Intelligence v5.1, Coding Agent Index v2.1, Image/Video/TTS Elo, STT AA-WER & Diarization, Speed & True Cost-per-Task",
+      "mode": "3-Day Scout + On-Demand"
+    },
+    {
+      "id": "lmarena",
+      "name": "LMArena / Arena.ai",
+      "url": "https://lmarena.ai",
+      "role": "Style-Controlled Bradley-Terry Elo + 95% Confidence Intervals across Text, Hard, Coding, WebDev, Vision, Image & Video",
+      "mode": "3-Day Scout + On-Demand"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "url": "https://openrouter.ai/rankings",
+      "role": "Live 800+ model catalog, :free endpoints, BYOK-capped Spend Share (Flagships) vs. Token Volume (Bulk/Cheap)",
+      "mode": "3-Day $0 JSON API + On-Demand"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Hub",
+      "url": "https://huggingface.co/models?sort=trending",
+      "role": "Open-weight launches, GGUF/ComfyUI readiness, VRAM tiers, and download velocity (Future-Watch)",
+      "mode": "3-Day $0 REST API + On-Demand"
+    },
+    {
+      "id": "designarena",
+      "name": "DesignArena",
+      "url": "https://designarena.ai",
+      "role": "Blind Bradley-Terry Elo on rendered Websites, UI Components, Mobile Apps, 3D/Three.js, Slides & SVGs",
+      "mode": "3-Day Scout + On-Demand"
+    },
+    {
+      "id": "fal-ai",
+      "name": "fal.ai",
+      "url": "https://fal.ai/models",
+      "role": "1,500+ hosted serverless media endpoints & per-run pricing for Ultra-Cheap Private Cloud Media APIs",
+      "mode": "3-Day Scout + On-Demand"
+    },
+    {
+      "id": "vbench",
+      "name": "VBench",
+      "url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
+      "role": "16 objective technical video diagnostics (flicker, motion smoothness, object & background consistency)",
+      "mode": "3-Day Scout + On-Demand (Video)"
+    }
+  ],
+  "scoringProfiles": {
+    "technical": {
+      "label": "Technical & Execution",
+      "weights": {
+        "objective": 45,
+        "elo": 35,
+        "efficiency": 10,
+        "adoption": 10
+      },
+      "note": "Prioritizes private held-out execution benchmarks (AA v5.1 / Coding Agent Index v2.1) and Style-Controlled Elo."
+    },
+    "creative": {
+      "label": "Visual & Creative",
+      "weights": {
+        "elo": 50,
+        "objective": 25,
+        "efficiency": 15,
+        "adoption": 10
+      },
+      "note": "Prioritizes blind Bradley-Terry human aesthetic preference backed by technical diagnostics (VBench / pronunciation / layout)."
+    },
+    "stt": {
+      "label": "Speech Recognition (STT)",
+      "weights": {
+        "objective": 55,
+        "elo": 0,
+        "efficiency": 25,
+        "adoption": 20
+      },
+      "note": "Driven by objective AA-WER & Diarization accuracy, real-time speed/cost, and production adoption."
+    },
+    "bulk": {
+      "label": "Bulk Automation Backend",
+      "weights": {
+        "efficiency": 40,
+        "objective": 35,
+        "adoption": 25,
+        "elo": 0
+      },
+      "note": "Prioritizes Time-per-Task, TTFT latency, True Cost-per-1M tokens, tool-use reliability, and BYOK-capped volume."
+    }
+  },
+  "replacementRules": [
+    "Statistical Win: Challenger leads Composite Score by >= +3.0 pts AND Elo 95% confidence intervals do not overlap (typically >= +20-25 Elo or >= +5% objective benchmark).",
+    "Efficiency Knockout: Challenger scores within +/-1.5 pts while reducing True Cost-per-Task by >= 35% or running >= 2x faster.",
+    "Availability Break: Incumbent is deprecated or loses its :free / hosted cloud API endpoint."
+  ]
+}

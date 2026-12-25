@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0",
+  "lastUpdated": "2026-12-25",
+  "items": [
+    {
+      "id": "scaledown-toolcall",
+      "model": "scaledown/toolcall:free",
+      "domain": "Coding & Agents",
+      "specialty": "Dedicated tool-calling & structured JSON function routing",
+      "accessTier": "Free Cloud API",
+      "deployment": "Cloud API",
+      "clientSafe": "Non-NDA Only",
+      "whyItStandsOut": "Purpose-built free OpenRouter endpoint tuned specifically for reliable tool execution in lightweight automations.",
+      "source": "OpenRouter (:free catalog)",
+      "sourceUrl": "https://openrouter.ai/models"
+    },
+    {
+      "id": "nemotron-diarization",
+      "model": "NVIDIA Nemotron 3.5 Transcribe",
+      "domain": "Audio & Voice",
+      "specialty": "Multi-speaker Diarization (who spoke when)",
+      "accessTier": "Paid API",
+      "deployment": "Cloud + Open Weights",
+      "clientSafe": "Yes ZDR",
+      "whyItStandsOut": "Leads Artificial Analysis Diarization Index (~3.6% WDER)—ideal for podcasts, YouTube interviews & multi-person client calls.",
+      "source": "Artificial Analysis Diarization Index",
+      "sourceUrl": "https://artificialanalysis.ai/speech-to-text"
+    },
+    {
+      "id": "fish-audio-s3",
+      "model": "Fish Audio S3 Pro",
+      "domain": "Audio & Voice",
+      "specialty": "Edge-case Pronunciation Robustness in TTS",
+      "accessTier": "Ultra-Cheap API",
+      "deployment": "Cloud + Local GPU (<=16GB)",
+      "clientSafe": "Yes ZDR",
+      "whyItStandsOut": "Scores ~95.8% pronunciation robustness on tricky brand names, acronyms & technical jargon while matching top TTS Elo (~1340).",
+      "source": "Artificial Analysis TTS Arena",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+    },
+    {
+      "id": "flux-video-upscale",
+      "model": "FLUX Video Upscale V2",
+      "domain": "Video",
+      "specialty": "AI Video Resolution Upscaling (up to 5x)",
+      "accessTier": "Paid API",
+      "deployment": "Cloud API",
+      "clientSafe": "Yes ZDR",
+      "whyItStandsOut": "Lets you generate cheap 720p video drafts (Wan 3.0 / Muse Video 2) and upscale only winning client clips to crisp high-res.",
+      "source": "OpenRouter Video / Black Forest Labs",
+      "sourceUrl": "https://openrouter.ai/models?output_modalities=video"
+    },
+    {
+      "id": "ace-music-flash",
+      "model": "ACE-Music-V1-Flash",
+      "domain": "Music",
+      "specialty": "Fast open-weight background music & audio tracks",
+      "accessTier": "Ultra-Cheap API",
+      "deployment": "Cloud + Local GPU (<=16GB)",
+      "clientSafe": "Yes ZDR",
+      "whyItStandsOut": "Top-trending open-weight music generator on Hugging Face for fast royalty-free social media & YouTube backing tracks.",
+      "source": "Hugging Face Trending",
+      "sourceUrl": "https://huggingface.co/models?sort=trending"
+    },
+    {
+      "id": "nemotron-omni-free",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b:free",
+      "domain": "Multimodal",
+      "specialty": "All-in-one Multimodal Prep (Audio + Video + Image + Text)",
+      "accessTier": "Free Cloud API",
+      "deployment": "Cloud + Local GPU (24GB)",
+      "clientSafe": "Non-NDA Only",
+      "whyItStandsOut": "256K-context free omni-model ideal for summarizing raw footage, clips, and voice memos before scripting with a flagship model.",
+      "source": "OpenRouter (:free catalog)",
+      "sourceUrl": "https://openrouter.ai/models"
+    }
+  ]
+}

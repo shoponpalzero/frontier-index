@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.0",
+  "lastScoutDate": "2026-12-25",
+  "nextMergeDate": "2027-01-14",
+  "signals": [
+    {
+      "id": "sig-2026-12-25-glimmer",
+      "signal": "Meta Muse Glimmer 1.5 (<40B Open-Weight Frontier)",
+      "scoutDate": "2026-12-25",
+      "status": "Future-Watch",
+      "category": "Bulk Automation & Low-Cost Backend",
+      "triggers": ["Efficiency Disruption", "Velocity Spike"],
+      "summary": "Scores 31 on Artificial Analysis Intelligence Index v5.1—highest intelligence score for any open-weight model under 40B parameters. Watch for wide ZDR private API pricing and OpenRouter :free hosting.",
+      "sourceUrl": "https://artificialanalysis.ai/models"
+    },
+    {
+      "id": "sig-2026-12-25-acemusic",
+      "signal": "ACE-Music-V1-Flash (Open-Weight Generative Music)",
+      "scoutDate": "2026-12-25",
+      "status": "Future-Watch",
+      "category": "Future Paradigm",
+      "triggers": ["Velocity Spike", "Cross-Domain Potential"],
+      "summary": "Trending near the top of Hugging Face Models for fast open-weight music production. Track for serverless fal.ai API hosting to automate YouTube & social background scores.",
+      "sourceUrl": "https://huggingface.co/models?sort=trending"
+    },
+    {
+      "id": "sig-2026-12-25-nemochonk",
+      "signal": "Mistral NemoChonk Flash-422B-A24B Preview",
+      "scoutDate": "2026-12-25",
+      "status": "Inbox Pending Merge",
+      "category": "Coding & Autonomous Agents",
+      "triggers": ["Velocity Spike", "Efficiency Disruption"],
+      "summary": "Mistral's new sparse MoE preview (24B active parameters) surged on Hugging Face Trending. Pending full Artificial Analysis v5.1 & Coding Agent Index v2.1 runs before Day 14 merge evaluation.",
+      "sourceUrl": "https://huggingface.co/models?sort=trending"
+    },
+    {
+      "id": "sig-2026-12-25-voxtral31",
+      "signal": "Mistral Voxtral 3.1 TTS & Transcribe 3.1",
+      "scoutDate": "2026-12-25",
+      "status": "Inbox Pending Merge",
+      "category": "Voice Generation (TTS)",
+      "triggers": ["Efficiency Disruption", "Breakthrough Capability"],
+      "summary": "Late-December release hitting ~1344 TTS Elo and strong speaker diarization. Monitor 95% confidence interval separation against ElevenLabs v4 during Cycle 1.",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+    }
+  ]
+}

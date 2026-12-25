@@ -1,0 +1,109 @@
+name: Frontier Pulse — Biweekly Synthesizer
+
+on:
+  schedule:
+    - cron: "42 7 14,28 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without committing changes"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: frontier-pulse-state
+  cancel-in-progress: false
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GEMINI_SYNTH_MODEL: ${{ vars.GEMINI_SYNTH_MODEL || 'gemini-helium' }}
+      GEMINI_SYNTH_FALLBACK: ${{ vars.GEMINI_SYNTH_FALLBACK || 'gemini-4-hydrogen' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Run Biweekly Synthesizer pipeline
+        id: run_synth
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/pulse_cli.py synthesize --dry-run | tee synth_output.log
+          else
+            python scripts/pulse_cli.py synthesize | tee synth_output.log
+          fi
+
+      - name: Verify strict JSON schema, deterministic math & URL provenance
+        run: python scripts/audit_json.py --mode merge
+
+      - name: Write Job Summary
+        if: always()
+        run: |
+          echo "## Frontier Pulse — Biweekly Synthesis Run" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f synth_output.log ]; then
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat synth_output.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f data/health.json ]; then
+            echo "### Pipeline Health" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat data/health.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit & push autonomous update to main
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "frontier-pulse-bot@users.noreply.github.com"
+          git add data/ reports/
+          if git diff --cached --quiet; then
+            echo "No chart changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(synthesize): autonomous biweekly chart update [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            echo "Push attempt $i failed; retrying..."
+            sleep 3
+          done
+          exit 1
+
+      - name: Notify pinned pipeline-health issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Frontier Pulse: Pipeline Health Alert"
+          BODY="The **Biweekly Synthesizer** workflow failed on run #${{ github.run_number }} ([View Logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). Check `GEMINI_API_KEY`, upstream API availability, or audit validation errors."
+          ISSUE_NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue comment "$ISSUE_NUM" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi

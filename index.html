@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-master-mode="streamlined">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontier Pulse — AI Model Intelligence & Benchmark Dashboard</title>
+  <meta name="description" content="Data-backed AI model rankings across Flagship, Free Cloud API, Ultra-Cheap Private API, and Local GPU tracks.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("frontier-pulse-color-scheme") || "light";
+    } catch (_) {
+      document.querySelector('meta[name="color-scheme"]').content = "light";
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#arena">Skip to A/B Arena Workbench</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-link" aria-label="Frontier Pulse home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Frontier Pulse</span>
+        </a>
+        <span class="badge badge-mono">v2.0</span>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="meta-item"><span class="status-dot" aria-hidden="true"></span><span>Scout: <strong id="meta-scout">—</strong></span></span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span class="meta-item"><span>Next Merge: <strong id="meta-merge">—</strong></span></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="open-methodology-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Scoring Matrix</span>
+        </button>
+
+        <button type="button" class="btn" id="theme-toggle-btn" aria-label="Toggle Light and Dark mode">
+          <span class="theme-opt theme-opt-to-dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+          </span>
+          <span class="theme-opt theme-opt-to-light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span>Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: Analytical Hero + Interactive Efficient Frontier Scatter Plot -->
+    <section class="section section-alt" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-heading" class="hero-title">See which AI model actually wins — by data, not hype.</h1>
+          <p class="hero-copy">
+            <strong>Frontier Pulse</strong> synthesizes 7 independent benchmark &amp; telemetry platforms into a single debiased 100-point scale across Flagship Top 3, Free Cloud API, Ultra-Cheap Private Cloud API, and Local GPU open-weight models.
+          </p>
+          <p class="hero-copy-sub">
+            Pick a discipline below to inspect its Quality-vs-Cost Efficient Frontier and compare contenders side-by-side in the Arena Workbench.
+          </p>
+          <div id="hero-cat-pills" class="hero-pills" role="group" aria-label="Select active category"></div>
+        </div>
+
+        <div class="panel panel-pad">
+          <div class="frontier-head">
+            <div class="frontier-head-copy">
+              <h2 class="panel-title">Efficient Frontier: Quality vs. Deployment Cost</h2>
+              <p class="panel-sub">Higher &amp; further left = stronger quality-to-cost value</p>
+            </div>
+            <span class="badge badge-accent" id="frontier-cat-badge">Coding &amp; Agents</span>
+          </div>
+          <svg id="frontier-svg" class="frontier-svg" viewBox="0 0 580 270" role="img" aria-label="Quality versus Cost Efficient Frontier scatter plot"></svg>
+          <div class="chart-legend">
+            <span><i class="ldot" style="background:var(--gold)"></i>Flagship Top 3</span>
+            <span><i class="ldot" style="background:var(--green)"></i>Ultra-Cheap ZDR</span>
+            <span><i class="ldot" style="background:var(--violet)"></i>Local GPU</span>
+            <span><i class="ldot" style="background:var(--accent)"></i>Free Cloud API</span>
+          </div>
+          <div id="hover-readout" class="hover-readout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: All 8 Ranked Categories at a Glance (4x2 Switcher) -->
+    <section class="section" aria-labelledby="glance-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="glance-heading" class="section-title">All 8 Ranked Categories at a Glance</h2>
+            <p class="section-desc">Click any category card to load its Efficient Frontier plot above and its live Side-by-Side A/B Arena Workbench below.</p>
+          </div>
+        </div>
+        <div id="glance-grid" class="glance-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Unified Side-by-Side Arena & A/B Compare Workbench (Zero Scrolling!) -->
+    <section id="arena" class="section section-alt" aria-labelledby="arena-cat-title">
+      <div class="container">
+        <div class="section-head section-head-locked">
+          <div>
+            <h2 id="arena-cat-title" class="section-title">Coding &amp; Autonomous Agents — Leaderboard &amp; Live A/B Compare</h2>
+            <p class="section-desc">Click <strong>A</strong> or <strong>B</strong> on any model row on the left to compare Capability Radar, Sub-Metric Bars, and Statistical Verdict live on the right.</p>
+          </div>
+        </div>
+
+        <div class="arena-split">
+          <!-- Left: 95% CI Leaderboard Table -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Leaderboard &amp; 95% Confidence Bands</h3>
+              <span class="panel-sub">Overlapping bands = statistically tied</span>
+            </div>
+            <div class="lb-table-wrap">
+              <table class="lb-table">
+                <colgroup>
+                  <col style="width:auto">
+                  <col style="width:120px">
+                  <col style="width:138px">
+                  <col style="width:76px">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Model &amp; Specialization</th>
+                    <th>Track</th>
+                    <th>Score &amp; 95% CI</th>
+                    <th>A / B</th>
+                  </tr>
+                </thead>
+                <tbody id="arena-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Same-Row Live A/B Capability Radar + Sub-Metrics + Verdict -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Head-to-Head Capability Radar &amp; Sub-Metrics</h3>
+              <span class="panel-sub">Updates live in-place</span>
+            </div>
+            <div class="ab-panel-body">
+              <div id="ab-pair-grid" class="ab-pair-grid"></div>
+              <div class="ab-visual-row">
+                <svg id="ab-radar-svg" class="radar-svg" viewBox="0 0 256 226" role="img" aria-label="5-axis head-to-head capability radar"></svg>
+                <div id="ab-subbars" class="subbars-list"></div>
+              </div>
+              <div id="ab-verdict" class="verdict-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Interactive Stack Explorer -->
+    <section id="explorer" class="section" aria-labelledby="explorer-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="explorer-heading" class="section-title">Interactive Stack Explorer</h2>
+            <p class="section-desc">Filter across all 8 categories by workflow, keyword, or privacy—then switch any card between Flagship Top 3, Free Cloud, Ultra-Cheap ZDR, and Local GPU with 1-click Copy ID.</p>
+          </div>
+          <span id="explorer-count" class="badge badge-mono">Loading…</span>
+        </div>
+
+        <div class="explorer-toolbar">
+          <div class="preset-row" role="group" aria-label="Workflow presets">
+            <button type="button" class="preset-btn is-active" data-preset="all">All Workflows</button>
+            <button type="button" class="preset-btn" data-preset="youtube">YouTube &amp; Video Stack</button>
+            <button type="button" class="preset-btn" data-preset="web">Client Website &amp; 3D UI</button>
+            <button type="button" class="preset-btn" data-preset="dev">Coding &amp; Plugin Agents</button>
+            <button type="button" class="preset-btn" data-preset="budget">Zero-Cost &amp; Local GPU</button>
+          </div>
+        </div>
+
+        <div class="explorer-layout">
+          <aside class="sidebar" aria-label="Stack filters">
+            <div class="side-group">
+              <label for="explorer-search" class="side-label">Search Models &amp; Specs</label>
+              <div class="search-wrap">
+                <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="explorer-search" class="text-input" type="search" placeholder="Kling, Three.js, 24GB, ZDR…">
+              </div>
+            </div>
+
+            <div class="side-group">
+              <span class="side-label">Filter by Discipline</span>
+              <div id="explorer-cat-list" class="side-list"></div>
+            </div>
+
+            <div class="side-group">
+              <span class="side-label">Privacy Focus</span>
+              <label class="check-row">
+                <input type="checkbox" id="explorer-zdr">
+                <span>Default cards to Client-Safe (ZDR)</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-full" id="explorer-reset">Reset all filters</button>
+          </aside>
+
+          <div id="stack-cards" class="stack-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Tabbed Intelligence Hub -->
+    <section id="intelligence" class="section section-alt" aria-labelledby="intel-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="intel-heading" class="section-title">3-Day Future-Watch Signals, Unique Specialists &amp; Replaced Log</h2>
+            <p class="section-desc">Emerging releases queued for the Day 14 &amp; Day 28 merge, single-task specialist models, and the replacement audit trail.</p>
+          </div>
+        </div>
+
+        <div class="tabs-shell">
+          <div class="tablist" role="tablist" aria-label="Intelligence hub tabs">
+            <button type="button" role="tab" id="tab-future" class="tab-btn" aria-selected="true" tabindex="0">
+              <span>3-Day Future-Watch Signals</span>
+              <span class="badge badge-mono" id="cnt-future">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-specialists" class="tab-btn" aria-selected="false" tabindex="-1">
+              <span>Unique Niche Specialists</span>
+              <span class="badge badge-mono" id="cnt-spec">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-replaced" class="tab-btn" aria-selected="false" tabindex="-1">
+              <span>Recently Replaced Models</span>
+              <span class="badge badge-mono" id="cnt-rep">0</span>
+            </button>
+          </div>
+
+          <div class="tab-panels-stack">
+            <div role="tabpanel" id="panel-future" aria-labelledby="tab-future" tabindex="0">
+              <div class="tab-inner" id="future-content"></div>
+            </div>
+            <div role="tabpanel" id="panel-specialists" aria-labelledby="tab-specialists" hidden="until-found">
+              <div class="tab-inner" id="specialists-content"></div>
+            </div>
+            <div role="tabpanel" id="panel-replaced" aria-labelledby="tab-replaced" hidden="until-found">
+              <div class="tab-inner" id="replaced-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Frontier Pulse</strong> · 3-Day Cloud Scout &amp; Twice-Monthly Synthesizer · Data via <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">Artificial Analysis</a>, <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> &amp; <a href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face</a></div>
+      <div class="footer-links">
+        <a href="./data/master_chart.json" target="_blank" rel="noopener">master_chart.json</a>
+        <a href="./data/scout_inbox.json" target="_blank" rel="noopener">scout_inbox.json</a>
+        <a href="./data/replaced_log.json" target="_blank" rel="noopener">replaced_log.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Scoring Matrix & 7 Core Sources -->
+  <dialog id="methodology-dialog" class="fp-dialog" closedby="any" aria-labelledby="methodology-title">
+    <div class="dialog-head">
+      <h1 id="methodology-title" class="dialog-title">Frontier Pulse v2 Scoring Matrix &amp; 7 Core Sources</h1>
+      <form method="dialog">
+        <button type="submit" class="btn" aria-label="Close dialog">Close</button>
+      </form>
+    </div>
+    <div id="methodology-body" class="dialog-body"></div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
