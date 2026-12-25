@@ -319,6 +319,35 @@ def audit_data_dir(
             except (json.JSONDecodeError, ValidationError) as exc:
                 errors.append(f"replaced_log.json validation error: {exc}")
 
+    # Audit Logo Pool registry & SVG XSS safety whenever logo_registry.json is present
+    logo_reg_path = data_dir / "logo_registry.json"
+    if logo_reg_path.exists():
+        try:
+            from logo_sync import sanitize_svg
+
+            reg = json.loads(logo_reg_path.read_text(encoding="utf-8"))
+            repo_root = data_dir.parent
+            icons = reg.get("icons") or {}
+            if not isinstance(icons, dict):
+                errors.append("logo_registry.json 'icons' must be a JSON object")
+            else:
+                for slug, info in icons.items():
+                    rel_file = str(info.get("file") or "")
+                    if not rel_file.startswith("assets/logos/") or ".." in rel_file:
+                        errors.append(f"logo_registry.json '{slug}' has unsafe file path: {rel_file}")
+                        continue
+                    svg_path = repo_root / rel_file
+                    if not svg_path.exists():
+                        errors.append(f"logo_registry.json '{slug}' missing SVG file: {rel_file}")
+                        continue
+                    _, svg_err = sanitize_svg(svg_path.read_bytes())
+                    if svg_err:
+                        errors.append(f"Unsafe SVG in {rel_file}: {svg_err}")
+                    if info.get("mode") not in ("color", "mono"):
+                        errors.append(f"logo_registry.json '{slug}' invalid mode: {info.get('mode')}")
+        except Exception as exc:
+            errors.append(f"logo_registry.json audit error: {exc}")
+
     return errors
 
 

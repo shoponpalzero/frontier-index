@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1.0",
+  "lastSynced": "2026-12-25",
+  "attribution": {
+    "primary": {
+      "name": "LobeHub Icons",
+      "license": "MIT",
+      "url": "https://lobehub.com/icons"
+    },
+    "secondary": {
+      "name": "Simple Icons",
+      "license": "CC0-1.0",
+      "url": "https://simpleicons.org"
+    }
+  },
+  "aliases": [
+    {
+      "match": [
+        "claude"
+      ],
+      "slug": "claude",
+      "label": "Claude (Anthropic)"
+    },
+    {
+      "match": [
+        "gemini",
+        "nano banana",
+        "veo"
+      ],
+      "slug": "gemini",
+      "label": "Google Gemini"
+    },
+    {
+      "match": [
+        "gemma"
+      ],
+      "slug": "gemma",
+      "label": "Google Gemma"
+    },
+    {
+      "match": [
+        "qwen",
+        "wan 3",
+        "wan-3",
+        "wan 2",
+        "wan2"
+      ],
+      "slug": "qwen",
+      "label": "Qwen (Alibaba)"
+    },
+    {
+      "match": [
+        "flux"
+      ],
+      "slug": "flux",
+      "label": "FLUX (Black Forest Labs)"
+    },
+    {
+      "match": [
+        "deepseek"
+      ],
+      "slug": "deepseek",
+      "label": "DeepSeek"
+    },
+    {
+      "match": [
+        "kling"
+      ],
+      "slug": "kling",
+      "label": "Kling AI"
+    },
+    {
+      "match": [
+        "pixverse"
+      ],
+      "slug": "pixverse",
+      "label": "PixVerse"
+    },
+    {
+      "match": [
+        "mistral",
+        "voxtral",
+        "nemochonk"
+      ],
+      "slug": "mistral",
+      "label": "Mistral AI"
+    },
+    {
+      "match": [
+        "elevenlabs",
+        "eleven v",
+        "scribe v"
+      ],
+      "slug": "elevenlabs",
+      "label": "ElevenLabs"
+    },
+    {
+      "match": [
+        "fish audio",
+        "fishaudio"
+      ],
+      "slug": "fishaudio",
+      "label": "Fish Audio"
+    },
+    {
+      "match": [
+        "lightricks",
+        "ltx-"
+      ],
+      "slug": "lightricks",
+      "label": "Lightricks"
+    },
+    {
+      "match": [
+        "liquid",
+        "lfm-"
+      ],
+      "slug": "liquid",
+      "label": "Liquid AI"
+    },
+    {
+      "match": [
+        "nemotron",
+        "nvidia"
+      ],
+      "slug": "nvidia",
+      "label": "NVIDIA"
+    },
+    {
+      "match": [
+        "z-ai",
+        "glm-",
+        "zhipu"
+      ],
+      "slug": "zai",
+      "label": "Z.AI (Zhipu)"
+    },
+    {
+      "match": [
+        "anthropic",
+        "fable"
+      ],
+      "slug": "anthropic",
+      "label": "Anthropic"
+    },
+    {
+      "match": [
+        "openai",
+        "gpt-",
+        "gpt ",
+        "whisper",
+        "chatgpt"
+      ],
+      "slug": "openai",
+      "label": "OpenAI"
+    },
+    {
+      "match": [
+        "google"
+      ],
+      "slug": "google",
+      "label": "Google"
+    },
+    {
+      "match": [
+        "meta",
+        "muse ",
+        "muse-",
+        "llama"
+      ],
+      "slug": "meta",
+      "label": "Meta"
+    },
+    {
+      "match": [
+        "alibaba",
+        "funaudio",
+        "fun-realtime"
+      ],
+      "slug": "alibaba",
+      "label": "Alibaba Cloud"
+    },
+    {
+      "match": [
+        "black forest"
+      ],
+      "slug": "bfl",
+      "label": "Black Forest Labs"
+    },
+    {
+      "match": [
+        "salesforce",
+        "sov-transcribe"
+      ],
+      "slug": "salesforce",
+      "label": "Salesforce"
+    },
+    {
+      "match": [
+        "groq"
+      ],
+      "slug": "groq",
+      "label": "Groq"
+    },
+    {
+      "match": [
+        "fal.ai",
+        "fal "
+      ],
+      "slug": "fal",
+      "label": "fal.ai"
+    },
+    {
+      "match": [
+        "openrouter"
+      ],
+      "slug": "openrouter",
+      "label": "OpenRouter"
+    },
+    {
+      "match": [
+        "hugging face",
+        "huggingface"
+      ],
+      "slug": "huggingface",
+      "label": "Hugging Face"
+    }
+  ],
+  "icons": {
+    "alibaba": {
+      "file": "assets/logos/alibaba.svg",
+      "label": "Alibaba Cloud",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/alibaba-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "anthropic": {
+      "file": "assets/logos/anthropic.svg",
+      "label": "Anthropic",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/anthropic.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "bfl": {
+      "file": "assets/logos/bfl.svg",
+      "label": "Black Forest Labs",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/bfl.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "claude": {
+      "file": "assets/logos/claude.svg",
+      "label": "Claude (Anthropic)",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/claude-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "deepseek": {
+      "file": "assets/logos/deepseek.svg",
+      "label": "DeepSeek",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/deepseek-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "elevenlabs": {
+      "file": "assets/logos/elevenlabs.svg",
+      "label": "ElevenLabs",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/elevenlabs.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "fal": {
+      "file": "assets/logos/fal.svg",
+      "label": "fal.ai",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/fal-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "fishaudio": {
+      "file": "assets/logos/fishaudio.svg",
+      "label": "Fish Audio",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/fishaudio.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "flux": {
+      "file": "assets/logos/flux.svg",
+      "label": "FLUX (Black Forest Labs)",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/flux.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "gemini": {
+      "file": "assets/logos/gemini.svg",
+      "label": "Google Gemini",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/gemini-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "gemma": {
+      "file": "assets/logos/gemma.svg",
+      "label": "Google Gemma",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/gemma-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "google": {
+      "file": "assets/logos/google.svg",
+      "label": "Google",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/google-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "groq": {
+      "file": "assets/logos/groq.svg",
+      "label": "Groq",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/groq.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "huggingface": {
+      "file": "assets/logos/huggingface.svg",
+      "label": "Hugging Face",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/huggingface-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "kling": {
+      "file": "assets/logos/kling.svg",
+      "label": "Kling AI",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/kling-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "lightricks": {
+      "file": "assets/logos/lightricks.svg",
+      "label": "Lightricks",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/lightricks.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "liquid": {
+      "file": "assets/logos/liquid.svg",
+      "label": "Liquid AI",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/liquid.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "meta": {
+      "file": "assets/logos/meta.svg",
+      "label": "Meta",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/meta-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "mistral": {
+      "file": "assets/logos/mistral.svg",
+      "label": "Mistral AI",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/mistral-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "nvidia": {
+      "file": "assets/logos/nvidia.svg",
+      "label": "NVIDIA",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/nvidia-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "openai": {
+      "file": "assets/logos/openai.svg",
+      "label": "OpenAI",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/openai.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "openrouter": {
+      "file": "assets/logos/openrouter.svg",
+      "label": "OpenRouter",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/openrouter-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "pixverse": {
+      "file": "assets/logos/pixverse.svg",
+      "label": "PixVerse",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/pixverse-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "qwen": {
+      "file": "assets/logos/qwen.svg",
+      "label": "Qwen (Alibaba)",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/qwen-color.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "salesforce": {
+      "file": "assets/logos/salesforce.svg",
+      "label": "Salesforce",
+      "mode": "mono",
+      "source": "simple-icons/salesforce.svg",
+      "fetchedAt": "2026-12-25"
+    },
+    "zai": {
+      "file": "assets/logos/zai.svg",
+      "label": "Z.AI (Zhipu)",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/zai.svg",
+      "fetchedAt": "2026-12-25"
+    }
+  },
+  "unresolvedModels": [
+    "ACE-Music-V1-Flash (Open-Weight Generative Music)"
+  ]
+}

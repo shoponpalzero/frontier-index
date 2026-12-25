@@ -83,7 +83,7 @@ jobs:
         run: |
           git config user.name "frontier-pulse-bot"
           git config user.email "frontier-pulse-bot@users.noreply.github.com"
-          git add data/ reports/
+          git add data/ reports/ assets/logos/
           if git diff --cached --quiet; then
             echo "No data or report changes to commit."
             exit 0

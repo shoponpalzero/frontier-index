@@ -39,6 +39,7 @@ from audit_json import (  # noqa: E402
     evaluate_replacement,
     is_url_allowed,
 )
+from logo_sync import sync_logo_pool  # noqa: E402
 
 DEFAULT_SCOUT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_SCOUT_FALLBACK = "gemini-helium"
@@ -771,6 +772,17 @@ def run_scout(
     write_compact_json_atomic(snap_prev_path, snapshot)
     write_json_atomic(data_dir / "health.json", health)
 
+    # Self-healing Logo Pool sync (per-source failure isolated)
+    try:
+        logo_res = sync_logo_pool(repo_root, http_client=http_client)
+        print(
+            f"[SCOUT LOGOS] total={logo_res['totalIcons']} fetched={len(logo_res['fetchedNow'])} "
+            f"unresolved={len(logo_res['unresolved'])}",
+            flush=True,
+        )
+    except Exception as exc:
+        print(f"[SCOUT LOGOS WARN] degraded cleanly: {str(exc)[:180]}", file=sys.stderr, flush=True)
+
     # Concise dated human audit report
     report_lines = [
         f"# Frontier Pulse — 3-Day Scout Report ({today})",
@@ -1078,6 +1090,17 @@ def run_synthesize(
     write_compact_json_atomic(snap_anchor_path, snapshot)
     write_json_atomic(data_dir / "health.json", health)
 
+    # Self-healing Logo Pool sync (per-source failure isolated)
+    try:
+        logo_res = sync_logo_pool(repo_root, http_client=http_client)
+        print(
+            f"[SYNTH LOGOS] total={logo_res['totalIcons']} fetched={len(logo_res['fetchedNow'])} "
+            f"unresolved={len(logo_res['unresolved'])}",
+            flush=True,
+        )
+    except Exception as exc:
+        print(f"[SYNTH LOGOS WARN] degraded cleanly: {str(exc)[:180]}", file=sys.stderr, flush=True)
+
     # Concise human audit report
     lines = [
         f"# Frontier Pulse — Biweekly Synthesis Report ({today})",
@@ -1123,6 +1146,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_a = sub.add_parser("audit", help="Run strict JSON schema & URL provenance audit")
     p_a.add_argument("--mode", choices=["scout", "merge", "all"], default="all")
 
+    p_l = sub.add_parser("sync-logos", help="Sync and sanitize brand SVGs into assets/logos/")
+    p_l.add_argument("--force", action="store_true", help="Re-fetch all active logos")
+
     args = parser.parse_args(argv)
     root: Path = args.repo_root.resolve()
     data_dir = root / "data"
@@ -1156,6 +1182,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(f"[AUDIT ERR] {e}", file=sys.stderr)
             return 1
         print(f"[AUDIT OK] mode={args.mode}")
+        return 0
+
+    if args.cmd == "sync-logos":
+        res = sync_logo_pool(root, force_refresh=args.force)
+        print(
+            f"[LOGO SYNC OK] total={res['totalIcons']} fetched={len(res['fetchedNow'])} "
+            f"unresolved={len(res['unresolved'])} cdn_err={res['cdnError'] or 'none'}"
+        )
         return 0
 
     return 1

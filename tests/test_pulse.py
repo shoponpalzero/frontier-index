@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import audit_json  # noqa: E402
+import logo_sync  # noqa: E402
 import pulse_cli  # noqa: E402
 
 
@@ -175,6 +176,8 @@ class TestEndToEndPipelines(unittest.TestCase):
     def _make_temp_repo(self) -> Path:
         tmp = Path(tempfile.mkdtemp(prefix="fp_test_"))
         shutil.copytree(REPO_ROOT / "data", tmp / "data")
+        if (REPO_ROOT / "assets").exists():
+            shutil.copytree(REPO_ROOT / "assets", tmp / "assets")
         (tmp / "reports").mkdir(exist_ok=True)
         return tmp
 
@@ -305,6 +308,55 @@ class TestEndToEndPipelines(unittest.TestCase):
             self.assertEqual(statuses, {"Future-Watch"})
             self.assertEqual(len(inbox["signals"]), 2)
             self.assertGreaterEqual(len(inbox.get("archivedSignals", [])), 2)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TestLogoPoolSafety(unittest.TestCase):
+    def test_svg_sanitizer_blocks_xss_and_external_images(self) -> None:
+        valid_svg = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>'
+        clean, err = logo_sync.sanitize_svg(valid_svg)
+        self.assertIsNone(err)
+        self.assertIn('width="24"', clean)
+
+        xss_payloads = [
+            b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><path d="M0 0"/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><div>hi</div></foreignObject></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.test/x.png"/></svg>',
+            b'<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg/>',
+            b'<svg xmlns="http://www.w3.org/2000/svg">' + (b"a" * 30000) + b"</svg>",
+        ]
+        for payload in xss_payloads:
+            clean_bad, bad_err = logo_sync.sanitize_svg(payload)
+            self.assertIsNone(clean_bad, f"Expected rejection for {payload[:40]!r}")
+            self.assertIsNotNone(bad_err)
+
+    def test_logo_resolution_prefers_model_then_parent_lab(self) -> None:
+        rules = logo_sync.DEFAULT_ALIAS_RULES
+        self.assertEqual(logo_sync.resolve_rule("Claude Opus 5.6 (max)", "Anthropic", rules)["slug"], "claude")
+        self.assertEqual(logo_sync.resolve_rule("Fable 5.2", "Anthropic", rules)["slug"], "anthropic")
+        self.assertEqual(logo_sync.resolve_rule("Gemini 4 (Neon)", "Google", rules)["slug"], "gemini")
+        self.assertEqual(logo_sync.resolve_rule("Qwen-Audio-3.1-TTS-Plus", "Alibaba", rules)["slug"], "qwen")
+        self.assertEqual(logo_sync.resolve_rule("Fun-Realtime-ASR", "Alibaba / FunAudio", rules)["slug"], "alibaba")
+        self.assertEqual(logo_sync.resolve_rule("Kling 4.5 Preview", "KlingAI", rules)["slug"], "kling")
+        self.assertEqual(logo_sync.resolve_rule("GPT-6.3 Astra", "OpenAI", rules)["slug"], "openai")
+        self.assertEqual(logo_sync.resolve_rule("DeepSeek-V4.1-Flash", "DeepSeek", rules)["slug"], "deepseek")
+
+    def test_logo_sync_degrades_cleanly_offline_preserving_existing_assets(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="fp_logo_"))
+        try:
+            shutil.copytree(REPO_ROOT / "data", tmp / "data")
+            shutil.copytree(REPO_ROOT / "assets", tmp / "assets")
+
+            def failing_handler(request: httpx.Request) -> httpx.Response:
+                return httpx.Response(503, text="CDN Down")
+
+            with httpx.Client(transport=httpx.MockTransport(failing_handler)) as client:
+                res = logo_sync.sync_logo_pool(tmp, http_client=client)
+
+            self.assertGreaterEqual(res["totalIcons"], 20)
+            self.assertEqual(audit_json.audit_data_dir(tmp / "data", mode="all"), [])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

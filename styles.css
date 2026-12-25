@@ -142,14 +142,51 @@ a:hover {
   justify-content: center;
   border-radius: var(--r-sm);
   flex: none;
-  background: var(--lab-bg);
-  color: var(--lab-fg);
-  border: 1px solid color-mix(in srgb, var(--lab-fg) 22%, transparent);
+  background: #ffffff;
+  color: var(--ink-2);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  padding: 0;
+}
+.lab-logo-img {
+  display: block;
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  flex: none;
+  user-select: none;
+}
+.lab-logo-img[data-mode="mono"] {
+  opacity: 0.92;
+}
+.lab-logo-fallback {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.68em;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  line-height: 1;
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .lab-logo {
-  background: var(--lab-dark-bg);
-  color: var(--lab-dark-fg);
-  border-color: color-mix(in srgb, var(--lab-dark-fg) 26%, transparent);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lab-logo-img[data-mode="mono"] {
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .lab-logo {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .lab-logo-img[data-mode="mono"] {
+    filter: brightness(0) invert(1);
+    opacity: 0.94;
+  }
 }
 
 /* Theme Toggle Branching */

@@ -2,46 +2,67 @@
   const THEME_KEY = "frontier-pulse-color-scheme";
 
   /* ------------------------------------------------------------------------
-     Crisp Vector Brand Marks per AI Lab
+     Dynamic Brand Logo Pool Resolver (Model-First -> Parent Lab -> Monogram)
+     Backed by data/logo_registry.json + sanitized assets/logos/*.svg
      ------------------------------------------------------------------------ */
-  const LABS = {
-    Anthropic: { bg: "#f5ebe0", darkBg: "rgba(217,119,87,0.18)", fg: "#b4532a", darkFg: "#f0a07c", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L10.5 5h3L19 19"/><path d="M8.2 14h7.6"/></svg>` },
-    OpenAI: { bg: "#e6f4f1", darkBg: "rgba(16,163,127,0.18)", fg: "#0e7a5f", darkFg: "#5eead4", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="7.5"/><polygon points="12,5.5 17.6,8.8 17.6,15.2 12,18.5 6.4,15.2 6.4,8.8"/></svg>` },
-    Google: { bg: "#e8f0fe", darkBg: "rgba(66,133,244,0.18)", fg: "#1d4ed8", darkFg: "#93c5fd", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></svg>` },
-    Meta: { bg: "#eaf2ff", darkBg: "rgba(37,99,235,0.18)", fg: "#1e40af", darkFg: "#60a5fa", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14c0-3.5 2-6 4.5-6 2 0 3.5 2 3.5 4s1.5 4 3.5 4c2.5 0 4.5-2.5 4.5-6s-2-6-4.5-6c-2 0-3.5 2-3.5 4s-1.5 4-3.5 4C6 16 4 17.5 4 14z"/></svg>` },
-    DeepSeek: { bg: "#e0f2fe", darkBg: "rgba(14,165,233,0.18)", fg: "#0369a1", darkFg: "#38bdf8", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13c3-6 9-8 15-5 1.5 3.5 0 8-5 9.5-3.5 1-7-.5-10-4.5z"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/></svg>` },
-    Alibaba: { bg: "#fff1e6", darkBg: "rgba(249,115,22,0.18)", fg: "#c2410c", darkFg: "#fb923c", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/></svg>` },
-    "Black Forest Labs": { bg: "#f1f5f9", darkBg: "rgba(148,163,184,0.18)", fg: "#334155", darkFg: "#cbd5e1", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L5 14h5l-3 7h10l-3-7h5z"/></svg>` },
-    KlingAI: { bg: "#ecfdf5", darkBg: "rgba(16,185,129,0.18)", fg: "#047857", darkFg: "#34d399", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6,4 20,12 6,20"/></svg>` },
-    Mistral: { bg: "#fef3c7", darkBg: "rgba(245,158,11,0.18)", fg: "#b45309", darkFg: "#fbbf24", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h4v12H4zM16 6h4v12h-4zM8 10h8v4H8z"/></svg>` },
-    ElevenLabs: { bg: "#f3e8ff", darkBg: "rgba(168,85,247,0.18)", fg: "#6b21a8", darkFg: "#d8b4fe", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>` },
-    NVIDIA: { bg: "#ecfccb", darkBg: "rgba(132,204,22,0.18)", fg: "#3f6212", darkFg: "#a3e635", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>` },
-    PixVerse: { bg: "#fce7f3", darkBg: "rgba(236,72,153,0.18)", fg: "#9d174d", darkFg: "#f472b6", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 15,12 10,15"/></svg>` },
-    OpenRouter: { bg: "#ede9fe", darkBg: "rgba(139,92,246,0.18)", fg: "#5b21b6", darkFg: "#c4b5fd", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11L15.5 7.2M8.5 13l7 3.8"/></svg>` },
-    Default: { bg: "#f1f5f9", darkBg: "rgba(148,163,184,0.16)", fg: "#475569", darkFg: "#cbd5e1", svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg>` }
-  };
-
-  function resolveLab(str) {
-    const s = String(str || "").toLowerCase();
-    if (s.includes("anthropic") || s.includes("claude")) return ["Anthropic", LABS.Anthropic];
-    if (s.includes("openai") || s.includes("gpt")) return ["OpenAI", LABS.OpenAI];
-    if (s.includes("google") || s.includes("gemini") || s.includes("nano banana") || s.includes("veo")) return ["Google", LABS.Google];
-    if (s.includes("meta") || s.includes("muse") || s.includes("llama")) return ["Meta", LABS.Meta];
-    if (s.includes("deepseek")) return ["DeepSeek", LABS.DeepSeek];
-    if (s.includes("alibaba") || s.includes("qwen") || s.includes("wan") || s.includes("fun-realtime")) return ["Alibaba", LABS.Alibaba];
-    if (s.includes("black forest") || s.includes("flux")) return ["Black Forest Labs", LABS["Black Forest Labs"]];
-    if (s.includes("kling")) return ["KlingAI", LABS.KlingAI];
-    if (s.includes("mistral") || s.includes("voxtral")) return ["Mistral", LABS.Mistral];
-    if (s.includes("eleven") || s.includes("scribe")) return ["ElevenLabs", LABS.ElevenLabs];
-    if (s.includes("nvidia") || s.includes("nemotron")) return ["NVIDIA", LABS.NVIDIA];
-    if (s.includes("pixverse")) return ["PixVerse", LABS.PixVerse];
-    if (s.includes("openrouter")) return ["OpenRouter", LABS.OpenRouter];
-    return [str || "AI Lab", LABS.Default];
+  function makeMonogram(text) {
+    const clean = String(text || "AI")
+      .replace(/[^a-zA-Z0-9\s-]/g, " ")
+      .trim();
+    const parts = clean.split(/[\s-]+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return (clean.slice(0, 2) || "AI").toUpperCase();
   }
 
-  function labLogo(provider, size = 30) {
-    const [label, lab] = resolveLab(provider);
-    return `<span class="lab-logo" title="${esc(label)}" aria-label="${esc(label)}" style="--lab-bg:${lab.bg};--lab-dark-bg:${lab.darkBg};--lab-fg:${lab.fg};--lab-dark-fg:${lab.darkFg};width:${size}px;height:${size}px;">${lab.svg}</span>`;
+  function resolveBrand(modelText, providerText = "") {
+    const reg = state.logoRegistry;
+    const mFull = String(modelText || "");
+    const mPrimary = mFull.split(/\s*\/\s*|\s*&\s*|\s*\+\s*/)[0] || "";
+    const pFull = String(providerText || "");
+
+    if (reg && Array.isArray(reg.aliases) && reg.icons) {
+      const haystacks = [mPrimary.toLowerCase(), mFull.toLowerCase(), pFull.toLowerCase()].filter((h) => h.trim());
+      for (const hay of haystacks) {
+        for (const rule of reg.aliases) {
+          for (const kw of rule.match || []) {
+            if (hay.includes(String(kw).toLowerCase())) {
+              const icon = reg.icons[rule.slug];
+              if (icon && icon.file) {
+                return {
+                  file: icon.file,
+                  label: icon.label || rule.label || pFull || mPrimary,
+                  mode: icon.mode === "mono" ? "mono" : "color"
+                };
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const fallbackLabel = pFull || mPrimary || "AI Model";
+    return { file: null, label: fallbackLabel, mode: "mono", monogram: makeMonogram(mPrimary || pFull) };
+  }
+
+  function labLogo(modelOrProvider, providerOrSize = "", maybeSize) {
+    let modelText = modelOrProvider;
+    let providerText = "";
+    let size = 30;
+    if (typeof providerOrSize === "number") {
+      size = providerOrSize;
+    } else {
+      providerText = providerOrSize || "";
+      if (typeof maybeSize === "number") size = maybeSize;
+    }
+
+    const brand = resolveBrand(modelText, providerText);
+    const monoText = esc(brand.monogram || makeMonogram(modelText || providerText));
+    const title = esc(brand.label);
+
+    if (brand.file) {
+      return `<span class="lab-logo" title="${title}" aria-label="${title}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px;"><img class="lab-logo-img" src="./${esc(brand.file)}" alt="${title}" data-mode="${brand.mode}" width="24" height="24" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lab-logo-fallback',textContent:'${monoText}'}))"></span>`;
+    }
+    return `<span class="lab-logo" title="${title}" aria-label="${title}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px;"><span class="lab-logo-fallback" aria-hidden="true">${monoText}</span></span>`;
   }
 
   function esc(str) {
@@ -96,6 +117,7 @@
   const state = {
     mode: document.documentElement.dataset.masterMode || "streamlined",
     meta: null,
+    logoRegistry: null,
     categories: [],
     specialists: [],
     signals: [],
@@ -318,7 +340,7 @@
     const showReadout = (n) => {
       document.getElementById("hover-readout").innerHTML = `
         <div class="readout-left">
-          ${labLogo(n.provider, 30)}
+          ${labLogo(n.full, n.provider, 30)}
           <div class="readout-text">
             <div class="readout-name" title="${esc(n.full)}">${esc(n.full)}</div>
             <div class="readout-meta" title="${esc(n.tier)} · ${esc(n.detail)}">${esc(n.tier)} · ${esc(n.detail)}</div>
@@ -346,7 +368,7 @@
 
     document.getElementById("ext-bars-list").innerHTML = rows.map((r) => `
       <div class="bar-row">
-        ${labLogo(r.provider, 34)}
+        ${labLogo(r.name, r.provider, 34)}
         <div style="min-width:0;">
           <div class="bar-top">
             <div class="bar-name"><span class="bar-name-text" title="${esc(r.name)}">${esc(r.name)}</span> <span class="badge ${r.badgeCls}">${esc(r.tier)}</span></div>
@@ -396,7 +418,7 @@
             <span class="gc-score">${c.podium[0].compositeScore.toFixed(1)}</span>
           </div>
           <div class="gc-winner">
-            ${labLogo(c.podium[0].provider, 30)}
+            ${labLogo(c.podium[0].name, c.podium[0].provider, 30)}
             <div class="gc-winner-text">
               <div class="gc-wname" title="${esc(c.podium[0].name)}">${esc(c.podium[0].name)}</div>
               <div class="gc-wsub">${esc(c.podium[0].provider)} · #1 Crown</div>
@@ -436,7 +458,7 @@
         <tr class="${cls}">
           <td>
             <div class="lb-model">
-              ${labLogo(c.provider, 30)}
+              ${labLogo(c.name, c.provider, 30)}
               <div class="lb-model-text">
                 <div class="lb-mname" title="${esc(c.name)}">${esc(c.name)}</div>
                 <div class="lb-msub" title="${esc(c.specialty)}">${esc(c.specialty)}</div>
@@ -480,7 +502,7 @@
           <span class="ab-tag" style="color:${color}"><i class="ldot" style="background:${color};"></i>${lbl}</span>
           <span class="badge badge-mono" style="color:${color}">${m.score.toFixed(1)}</span>
         </div>
-        <div class="ab-chip-name" title="${esc(m.name)}">${labLogo(m.provider, 22)}<span>${esc(m.name)}</span></div>
+        <div class="ab-chip-name" title="${esc(m.name)}">${labLogo(m.name, m.provider, 22)}<span>${esc(m.name)}</span></div>
       </div>
     `).join("");
 
@@ -563,7 +585,7 @@
           ${cat.podium.map((m) => `
             <div class="pick-box">
               <div class="pick-head">
-                ${labLogo(m.provider, 28)}
+                ${labLogo(m.name, m.provider, 28)}
                 <div class="pick-head-text">
                   <div class="pick-rank">#${m.rank} · ${esc(m.provider)}</div>
                   <div class="pick-name" title="${esc(m.name)}">${esc(m.name)}</div>
@@ -584,7 +606,7 @@
       return `
         <div class="single-track-panel">
           <div class="stp-lead">
-            ${labLogo(f.provider, 38)}
+            ${labLogo(f.model, f.provider, 38)}
             <div class="stp-copy">
               <div class="stp-badges">
                 <span class="badge badge-accent">Free Cloud API / Freemium</span>
@@ -610,7 +632,7 @@
       return `
         <div class="single-track-panel">
           <div class="stp-lead">
-            ${labLogo(u.model, 38)}
+            ${labLogo(u.model, u.provider, 38)}
             <div class="stp-copy">
               <div class="stp-badges">
                 <span class="badge badge-green">Ultra-Cheap Private Cloud API</span>
@@ -636,7 +658,7 @@
     return `
       <div class="single-track-panel">
         <div class="stp-lead">
-          ${labLogo(l.model, 38)}
+          ${labLogo(l.model, l.hfRepo || "", 38)}
           <div class="stp-copy">
             <div class="stp-badges">
               <span class="badge badge-violet">Local GPU Open-Weight</span>
@@ -763,7 +785,7 @@
           <article class="intel-card">
             <div class="intel-top">
               <div class="intel-head">
-                ${labLogo(s.model, 30)}
+                ${labLogo(s.model, s.source || "", 30)}
                 <h3 class="intel-title"><a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">${esc(s.model)}</a></h3>
               </div>
               <span class="badge ${safeBadgeClass(s.clientSafe)}">${esc(s.clientSafe)}</span>
@@ -792,7 +814,10 @@
       repEl.innerHTML = `<div class="intel-grid">${state.replaced.entries.map((e) => `
         <article class="intel-card">
           <div class="intel-top">
-            <h3 class="intel-title">${esc(e.replacedModel)} → ${esc(e.replacedBy)}</h3>
+            <div class="intel-head">
+              ${labLogo(e.replacedBy, e.category || "", 30)}
+              <h3 class="intel-title">${esc(e.replacedModel)} → ${esc(e.replacedBy)}</h3>
+            </div>
             <span class="badge badge-mono">${esc(e.replacedDate)}</span>
           </div>
           <p class="intel-body">${esc(e.reason)}</p>
@@ -879,14 +904,16 @@
 
     try {
       const bust = `?v=${Math.floor(Date.now() / 60000)}`;
-      const [meta, chart, spec, scout, rep] = await Promise.all([
+      const [meta, chart, spec, scout, rep, logoRegistry] = await Promise.all([
         fetch(`./data/meta.json${bust}`, { cache: "no-store" }).then((r) => r.json()),
         fetch(`./data/master_chart.json${bust}`, { cache: "no-store" }).then((r) => r.json()),
         fetch(`./data/specialists.json${bust}`, { cache: "no-store" }).then((r) => r.json()),
         fetch(`./data/scout_inbox.json${bust}`, { cache: "no-store" }).then((r) => r.json()),
-        fetch(`./data/replaced_log.json${bust}`, { cache: "no-store" }).then((r) => r.json())
+        fetch(`./data/replaced_log.json${bust}`, { cache: "no-store" }).then((r) => r.json()),
+        fetch(`./data/logo_registry.json${bust}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
       ]);
       state.meta = meta;
+      state.logoRegistry = logoRegistry;
       state.categories = chart.categories || [];
       state.specialists = spec.items || [];
       state.signals = scout.signals || [];
