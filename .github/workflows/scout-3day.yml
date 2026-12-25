@@ -22,6 +22,7 @@ concurrency:
 jobs:
   scout:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
@@ -50,10 +51,11 @@ jobs:
       - name: Run 3-Day Scout pipeline
         id: run_scout
         run: |
+          set -o pipefail
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/pulse_cli.py scout --dry-run | tee scout_output.log
+            python -u scripts/pulse_cli.py scout --dry-run | tee scout_output.log
           else
-            python scripts/pulse_cli.py scout | tee scout_output.log
+            python -u scripts/pulse_cli.py scout | tee scout_output.log
           fi
 
       - name: Verify strict JSON schema & URL provenance

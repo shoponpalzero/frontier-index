@@ -22,6 +22,7 @@ concurrency:
 jobs:
   synthesize:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
@@ -50,10 +51,11 @@ jobs:
       - name: Run Biweekly Synthesizer pipeline
         id: run_synth
         run: |
+          set -o pipefail
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/pulse_cli.py synthesize --dry-run | tee synth_output.log
+            python -u scripts/pulse_cli.py synthesize --dry-run | tee synth_output.log
           else
-            python scripts/pulse_cli.py synthesize | tee synth_output.log
+            python -u scripts/pulse_cli.py synthesize | tee synth_output.log
           fi
 
       - name: Verify strict JSON schema, deterministic math & URL provenance

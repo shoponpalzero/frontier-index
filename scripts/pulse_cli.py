@@ -511,36 +511,55 @@ def call_gemini_json(
 
     from google import genai  # Deferred import so unit tests/harvest work offline
 
-    client = genai.Client()
+    client = genai.Client(http_options={"timeout": 60_000})
     models_to_try = [model] if model == fallback_model else [model, fallback_model]
     last_err: Optional[Exception] = None
 
-    for candidate_model in models_to_try:
-        for attempt in range(3):
-            try:
-                kwargs: Dict[str, Any] = {
-                    "model": candidate_model,
-                    "input": prompt,
-                    "response_format": {
-                        "type": "text",
-                        "mime_type": "application/json",
-                        "schema": json_schema,
-                    },
-                }
-                if enable_google_search:
-                    kwargs["tools"] = [{"type": "google_search"}]
+    # Try with requested search mode first; if grounded+JSON fails, fall back cleanly to JSON-only
+    search_modes = [True, False] if enable_google_search else [False]
 
-                interaction = client.interactions.create(**kwargs)
-                raw_text = _extract_interaction_text(interaction)
-                # Strip accidental markdown fences if grounded response wraps JSON
-                cleaned = raw_text.strip()
-                if cleaned.startswith("```"):
-                    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
-                return json.loads(cleaned)
-            except Exception as exc:
-                last_err = exc
-                if attempt < 2:
-                    time.sleep(2 ** attempt)
+    for use_search in search_modes:
+        for candidate_model in models_to_try:
+            for attempt in range(2):
+                try:
+                    t0 = time.monotonic()
+                    print(
+                        f"[GEMINI] calling model={candidate_model} search={use_search} attempt={attempt + 1}",
+                        flush=True,
+                    )
+                    kwargs: Dict[str, Any] = {
+                        "model": candidate_model,
+                        "input": prompt,
+                        "generation_config": {"thinking_level": "low"},
+                        "response_format": {
+                            "type": "text",
+                            "mime_type": "application/json",
+                            "schema": json_schema,
+                        },
+                    }
+                    if use_search:
+                        kwargs["tools"] = [{"type": "google_search"}]
+
+                    interaction = client.interactions.create(**kwargs)
+                    raw_text = _extract_interaction_text(interaction)
+                    elapsed = time.monotonic() - t0
+                    print(
+                        f"[GEMINI OK] model={candidate_model} search={use_search} elapsed={elapsed:.1f}s",
+                        flush=True,
+                    )
+                    cleaned = raw_text.strip()
+                    if cleaned.startswith("```"):
+                        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
+                    return json.loads(cleaned)
+                except Exception as exc:
+                    last_err = exc
+                    print(
+                        f"[GEMINI WARN] model={candidate_model} search={use_search} attempt={attempt + 1} err={str(exc)[:220]}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    if attempt < 1:
+                        time.sleep(2)
     raise RuntimeError(f"Gemini call failed on models {models_to_try}: {last_err}")
 
 
@@ -592,6 +611,12 @@ def run_scout(
 
     snapshot, diff, health = run_harvest(data_dir, snap_prev_path, http_client=http_client)
     health["lastPipeline"] = "scout-3day"
+    aa_count = len((snapshot.get("sources") or {}).get("artificial_analysis", {}).get("llmModels", {}))
+    print(
+        f"[SCOUT HARVEST] status={health['status']} aa_models={aa_count} "
+        f"deltas={diff['totalDeltaCount']} degraded={len(health['degradedSources'])}",
+        flush=True,
+    )
 
     # First-time seed: store compact baseline snapshots without calling Gemini
     if seed_only or not diff["hasBaseline"]:
@@ -838,6 +863,12 @@ def run_synthesize(
 
     snapshot, diff_14d, health = run_harvest(data_dir, snap_anchor_path, http_client=http_client)
     health["lastPipeline"] = "synthesize-biweekly"
+    aa_count = len((snapshot.get("sources") or {}).get("artificial_analysis", {}).get("llmModels", {}))
+    print(
+        f"[SYNTH HARVEST] status={health['status']} aa_models={aa_count} "
+        f"deltas_14d={diff_14d['totalDeltaCount']} degraded={len(health['degradedSources'])}",
+        flush=True,
+    )
 
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     chart = json.loads(chart_path.read_text(encoding="utf-8"))
