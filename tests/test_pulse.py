@@ -155,12 +155,14 @@ class TestHarvestSafetyAndProvenance(unittest.TestCase):
             snap_path = data_dir / "snapshot_prev.json"
             snap_path.write_text(json.dumps(prev_snap), encoding="utf-8")
 
-            # Mock client: OpenRouter 503 fails, Hugging Face succeeds identically
+            # Mock client: OpenRouter 503 fails, Hugging Face & AA succeed identically
             def handler(request: httpx.Request) -> httpx.Response:
                 if "openrouter.ai" in str(request.url):
                     return httpx.Response(503, text="Service Unavailable")
                 if "huggingface.co" in str(request.url):
                     return httpx.Response(200, json=[{"id": "org/m1", "likes": 100, "downloads": 500, "tags": []}])
+                if "artificialanalysis.ai" in str(request.url):
+                    return httpx.Response(200, json={"data": []})
                 return httpx.Response(404)
 
             with httpx.Client(transport=httpx.MockTransport(handler)) as client:
@@ -206,6 +208,8 @@ class TestEndToEndPipelines(unittest.TestCase):
                     return httpx.Response(200, json={"data": [{"id": "acme/demo:free", "name": "Demo", "created": 100, "context_length": 32000, "pricing": {"prompt": "0", "completion": "0"}, "architecture": {"output_modalities": ["text"]}}]})
                 if "huggingface.co" in str(request.url):
                     return httpx.Response(200, json=[{"id": "org/m1", "pipeline_tag": "text-generation", "likes": 10, "downloads": 50, "safetensors": {"total": 7_000_000_000}, "tags": ["gguf", "license:apache-2.0"]}])
+                if "artificialanalysis.ai" in str(request.url):
+                    return httpx.Response(200, json={"data": []})
                 return httpx.Response(404)
 
             gemini_spy = MagicMock(side_effect=AssertionError("Gemini MUST NOT be called on 0-delta!"))
@@ -220,6 +224,78 @@ class TestEndToEndPipelines(unittest.TestCase):
     def test_synthesize_drains_pending_inbox_preserves_future_watch_and_enforces_gates(self) -> None:
         tmp = self._make_temp_repo()
         try:
+            # Seed deterministic inbox, replaced_log, and coding-agents scores so live repo updates never break this test
+            (tmp / "data" / "scout_inbox.json").write_text(
+                json.dumps(
+                    {
+                        "schemaVersion": "2.0",
+                        "lastScoutDate": "2026-12-25",
+                        "nextMergeDate": "2027-01-14",
+                        "signals": [
+                            {
+                                "id": "sig-2026-12-25-glimmer",
+                                "signal": "Meta Muse Glimmer 1.5",
+                                "scoutDate": "2026-12-25",
+                                "status": "Future-Watch",
+                                "category": "Bulk Automation & Low-Cost Backend",
+                                "triggers": ["Efficiency Disruption"],
+                                "summary": "Future watch fixture 1.",
+                                "sourceUrl": "https://artificialanalysis.ai/models",
+                            },
+                            {
+                                "id": "sig-2026-12-25-acemusic",
+                                "signal": "ACE-Music-V1-Flash",
+                                "scoutDate": "2026-12-25",
+                                "status": "Future-Watch",
+                                "category": "Future Paradigm",
+                                "triggers": ["Velocity Spike"],
+                                "summary": "Future watch fixture 2.",
+                                "sourceUrl": "https://huggingface.co/models?sort=trending",
+                            },
+                            {
+                                "id": "sig-2026-12-25-nemochonk",
+                                "signal": "Mistral NemoChonk Flash-422B-A24B Preview",
+                                "scoutDate": "2026-12-25",
+                                "status": "Inbox Pending Merge",
+                                "category": "Coding & Autonomous Agents",
+                                "triggers": ["Velocity Spike"],
+                                "summary": "Pending merge fixture 1.",
+                                "sourceUrl": "https://huggingface.co/models?sort=trending",
+                            },
+                            {
+                                "id": "sig-2026-12-25-voxtral31",
+                                "signal": "Mistral Voxtral 3.1 TTS",
+                                "scoutDate": "2026-12-25",
+                                "status": "Inbox Pending Merge",
+                                "category": "Voice Generation (TTS)",
+                                "triggers": ["Breakthrough Capability"],
+                                "summary": "Pending merge fixture 2.",
+                                "sourceUrl": "https://artificialanalysis.ai/text-to-speech",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (tmp / "data" / "replaced_log.json").write_text(
+                json.dumps(
+                    {
+                        "schemaVersion": "2.0",
+                        "lastMergeDate": "2026-12-25",
+                        "note": "Test baseline fixture.",
+                        "entries": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            seed_chart = json.loads((tmp / "data" / "master_chart.json").read_text(encoding="utf-8"))
+            seed_coding = next(c for c in seed_chart["categories"] if c["id"] == "coding-agents")
+            orig_rank1_name = seed_coding["podium"][0]["name"]
+            orig_rank3_name = seed_coding["podium"][2]["name"]
+            seed_coding["podium"][0]["compositeScore"] = 95.0
+            seed_coding["podium"][2]["compositeScore"] = 90.6
+            (tmp / "data" / "master_chart.json").write_text(json.dumps(seed_chart), encoding="utf-8")
+
             # Seed anchor so 0 API deltas don't block pending inbox processing
             (tmp / "data" / "snapshot_anchor.json").write_text(
                 json.dumps({"schemaVersion": "2.1", "capturedAt": "2026-12-11T00:00:00Z", "sources": {"openrouter": {"freeModels": {}, "recentModels": {}}, "huggingface": {"trendingModels": {}}}}),
@@ -231,6 +307,8 @@ class TestEndToEndPipelines(unittest.TestCase):
                     return httpx.Response(200, json={"data": []})
                 if "huggingface.co" in str(request.url):
                     return httpx.Response(200, json=[])
+                if "artificialanalysis.ai" in str(request.url):
+                    return httpx.Response(200, json={"data": []})
                 return httpx.Response(404)
 
             # Gemini proposes 2 replacements:
@@ -290,8 +368,8 @@ class TestEndToEndPipelines(unittest.TestCase):
             self.assertEqual(rc, 0)
             chart = json.loads((tmp / "data" / "master_chart.json").read_text(encoding="utf-8"))
             coding = next(c for c in chart["categories"] if c["id"] == "coding-agents")
-            # Rank 1 MUST remain Claude Opus 5.6 (noise blocked)
-            self.assertEqual(coding["podium"][0]["name"], "Claude Opus 5.6 (max)")
+            # Rank 1 MUST remain incumbent (noise blocked)
+            self.assertEqual(coding["podium"][0]["name"], orig_rank1_name)
             # Rank 3 MUST be promoted to Mistral NemoChonk Flash with Python-calculated score 95.1
             self.assertEqual(coding["podium"][2]["name"], "Mistral NemoChonk Flash")
             self.assertEqual(coding["podium"][2]["compositeScore"], 95.1)
@@ -299,7 +377,7 @@ class TestEndToEndPipelines(unittest.TestCase):
             # Replaced log MUST record displaced rank 3
             rep = json.loads((tmp / "data" / "replaced_log.json").read_text(encoding="utf-8"))
             self.assertEqual(len(rep["entries"]), 1)
-            self.assertEqual(rep["entries"][0]["replacedModel"], "Claude Sonnet 5.6 (max)")
+            self.assertEqual(rep["entries"][0]["replacedModel"], orig_rank3_name)
             self.assertEqual(rep["entries"][0]["replacedBy"], "Mistral NemoChonk Flash")
 
             # Inbox MUST retain Future-Watch and archive processed Inbox Pending Merge items

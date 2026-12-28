@@ -102,7 +102,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TITLE="Frontier Pulse: Pipeline Health Alert"
-          BODY="The **Biweekly Synthesizer** workflow failed on run #${{ github.run_number }} ([View Logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). Check `GEMINI_API_KEY`, upstream API availability, or audit validation errors."
+          BODY="The **Biweekly Synthesizer** workflow failed on run #${{ github.run_number }} ([View Logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). Check \`GEMINI_API_KEY\`, upstream API availability, or audit validation errors."
           ISSUE_NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$ISSUE_NUM" ]; then
             gh issue comment "$ISSUE_NUM" --body "$BODY"
