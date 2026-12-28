@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "lastSynced": "2026-12-25",
+  "lastSynced": "2026-12-28",
   "attribution": {
     "primary": {
       "name": "LobeHub Icons",
@@ -224,6 +224,14 @@
       ],
       "slug": "huggingface",
       "label": "Hugging Face"
+    },
+    {
+      "match": [
+        "moonshot",
+        "kimi"
+      ],
+      "slug": "kimi",
+      "label": "Moonshot Kimi"
     }
   ],
   "icons": {
@@ -325,6 +333,13 @@
       "source": "lobehub/lobe-icons@1.107.0/huggingface-color.svg",
       "fetchedAt": "2026-12-25"
     },
+    "kimi": {
+      "file": "assets/logos/kimi.svg",
+      "label": "Moonshot Kimi",
+      "mode": "color",
+      "source": "lobehub/lobe-icons@1.107.0/kimi-color.svg",
+      "fetchedAt": "2026-12-28"
+    },
     "kling": {
       "file": "assets/logos/kling.svg",
       "label": "Kling AI",
@@ -411,6 +426,9 @@
     }
   },
   "unresolvedModels": [
+    "Zyphra/ZONOS3-Small",
+    "neuphonic/neutts-mini-1",
+    "TelegramMessenger/TinyASR",
     "ACE-Music-V1-Flash (Open-Weight Generative Music)"
   ]
 }

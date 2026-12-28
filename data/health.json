@@ -1,7 +1,7 @@
 {
   "status": "healthy",
-  "lastRunAt": "2026-12-25T13:33:15Z",
-  "lastPipeline": "harvest",
+  "lastRunAt": "2026-12-28T16:53:34Z",
+  "lastPipeline": "scout-3day",
   "degradedSources": [],
-  "notes": "ARTIFICIAL_ANALYSIS_API_KEY not set (optional free key; skipped cleanly)"
+  "notes": "All configured sources healthy."
 }
