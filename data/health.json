@@ -1,7 +1,7 @@
 {
   "status": "healthy",
-  "lastRunAt": "2026-12-28T16:53:34Z",
-  "lastPipeline": "scout-3day",
+  "lastRunAt": "2026-12-28T18:53:10Z",
+  "lastPipeline": "synthesize-biweekly",
   "degradedSources": [],
   "notes": "All configured sources healthy."
 }

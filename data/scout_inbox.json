@@ -30,19 +30,6 @@
       "sourceUrl": "https://huggingface.co/neuphonic/neutts-mini-1"
     },
     {
-      "id": "sig-2026-12-28-moonshotai-kimi-pro-latest-tee",
-      "signal": "MoonshotAI: Kimi Pro Latest (TEE)",
-      "scoutDate": "2026-12-28",
-      "status": "Inbox Pending Merge",
-      "category": "Text, Copywriting & Reasoning",
-      "triggers": [
-        "Significant price drop of 32.5%",
-        "Competitive reasoning API pricing"
-      ],
-      "summary": "MoonshotAI's Kimi Pro Latest (TEE) experienced a 32.5 percent price drop on its prompt token pricing, making it more competitive.",
-      "sourceUrl": "https://openrouter.ai/~moonshotai/kimi-pro-latest:tee"
-    },
-    {
       "id": "sig-2026-12-28-telegrammessenger-tinyasr",
       "signal": "TelegramMessenger/TinyASR",
       "scoutDate": "2026-12-28",
@@ -80,12 +67,27 @@
       ],
       "summary": "Trending near the top of Hugging Face Models for fast open-weight music production. Track for serverless fal.ai API hosting to automate YouTube & social background scores.",
       "sourceUrl": "https://huggingface.co/models?sort=trending"
+    }
+  ],
+  "archivedSignals": [
+    {
+      "id": "sig-2026-12-25-voxtral31",
+      "signal": "Mistral Voxtral 3.1 TTS & Transcribe 3.1",
+      "scoutDate": "2026-12-25",
+      "status": "Dismissed",
+      "category": "Voice Generation (TTS)",
+      "triggers": [
+        "Efficiency Disruption",
+        "Breakthrough Capability"
+      ],
+      "summary": "Late-December release hitting ~1344 TTS Elo and strong speaker diarization. Monitor 95% confidence interval separation against ElevenLabs v4 during Cycle 1.",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
     },
     {
       "id": "sig-2026-12-25-nemochonk",
       "signal": "Mistral NemoChonk Flash-422B-A24B Preview",
       "scoutDate": "2026-12-25",
-      "status": "Inbox Pending Merge",
+      "status": "Dismissed",
       "category": "Coding & Autonomous Agents",
       "triggers": [
         "Velocity Spike",
@@ -95,17 +97,17 @@
       "sourceUrl": "https://huggingface.co/models?sort=trending"
     },
     {
-      "id": "sig-2026-12-25-voxtral31",
-      "signal": "Mistral Voxtral 3.1 TTS & Transcribe 3.1",
-      "scoutDate": "2026-12-25",
-      "status": "Inbox Pending Merge",
-      "category": "Voice Generation (TTS)",
+      "id": "sig-2026-12-28-moonshotai-kimi-pro-latest-tee",
+      "signal": "MoonshotAI: Kimi Pro Latest (TEE)",
+      "scoutDate": "2026-12-28",
+      "status": "Dismissed",
+      "category": "Text, Copywriting & Reasoning",
       "triggers": [
-        "Efficiency Disruption",
-        "Breakthrough Capability"
+        "Significant price drop of 32.5%",
+        "Competitive reasoning API pricing"
       ],
-      "summary": "Late-December release hitting ~1344 TTS Elo and strong speaker diarization. Monitor 95% confidence interval separation against ElevenLabs v4 during Cycle 1.",
-      "sourceUrl": "https://artificialanalysis.ai/text-to-speech"
+      "summary": "MoonshotAI's Kimi Pro Latest (TEE) experienced a 32.5 percent price drop on its prompt token pricing, making it more competitive.",
+      "sourceUrl": "https://openrouter.ai/~moonshotai/kimi-pro-latest:tee"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-28",
   "categories": [
     {
       "id": "coding-agents",
@@ -17,7 +17,12 @@
           "provider": "Anthropic",
           "specialty": "Multi-file repo engineering, system architecture & CLI agents",
           "compositeScore": 94.2,
-          "breakdown": { "objective": 96, "elo": 95, "efficiency": 82, "adoption": 95 },
+          "breakdown": {
+            "objective": 96,
+            "elo": 95,
+            "efficiency": 82,
+            "adoption": 95
+          },
           "keyMetric": "Top AA v5.1 & Terminal-Bench 4.1",
           "unitCost": "High ($10-$30/complex agent task)",
           "speed": "Deliberate (Max Reasoning)",
@@ -29,7 +34,12 @@
           "provider": "OpenAI",
           "specialty": "Complex debugging, algorithmic synthesis & Terminal-Bench 4.1 execution",
           "compositeScore": 93.1,
-          "breakdown": { "objective": 95, "elo": 93, "efficiency": 84, "adoption": 94 },
+          "breakdown": {
+            "objective": 95,
+            "elo": 93,
+            "efficiency": 84,
+            "adoption": 94
+          },
           "keyMetric": "~61 AA v5.1 / Top Codex CLI",
           "unitCost": "High (Flagship Reasoning)",
           "speed": "Moderate-Fast",
@@ -41,7 +51,12 @@
           "provider": "Anthropic",
           "specialty": "Fast daily coding, PR reviews & high-accuracy refactoring",
           "compositeScore": 90.4,
-          "breakdown": { "objective": 91, "elo": 90, "efficiency": 89, "adoption": 91 },
+          "breakdown": {
+            "objective": 91,
+            "elo": 90,
+            "efficiency": 89,
+            "adoption": 91
+          },
           "keyMetric": "~59 AA v5.1 / High Spend Share",
           "unitCost": "Mid-High (Balanced Flagship)",
           "speed": "Fast",
@@ -87,7 +102,12 @@
         "Max-reasoning modes can burn $10-$30+ on long multi-hour autonomous debugging loops",
         "Free :free endpoints enforce strict 20 RPM / 50 RPD ceilings without enterprise SLA"
       ],
-      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "Hugging Face Hub"]
+      "sources": [
+        "Artificial Analysis",
+        "LMArena",
+        "OpenRouter",
+        "Hugging Face Hub"
+      ]
     },
     {
       "id": "text-copywriting",
@@ -104,7 +124,12 @@
           "provider": "Anthropic",
           "specialty": "Nuanced brand voice, persuasive copywriting & deep multi-step reasoning",
           "compositeScore": 94.6,
-          "breakdown": { "objective": 96, "elo": 96, "efficiency": 83, "adoption": 95 },
+          "breakdown": {
+            "objective": 96,
+            "elo": 96,
+            "efficiency": 83,
+            "adoption": 95
+          },
           "keyMetric": "~62 AA Intelligence v5.1",
           "unitCost": "High ($15-$30/intensive eval)",
           "speed": "Deliberate",
@@ -116,7 +141,12 @@
           "provider": "OpenAI",
           "specialty": "Analytical synthesis, structured strategy briefs & broad factual accuracy",
           "compositeScore": 93.4,
-          "breakdown": { "objective": 95, "elo": 94, "efficiency": 85, "adoption": 93 },
+          "breakdown": {
+            "objective": 95,
+            "elo": 94,
+            "efficiency": 85,
+            "adoption": 93
+          },
           "keyMetric": "~61 AA Intelligence v5.1",
           "unitCost": "High",
           "speed": "Moderate-Fast",
@@ -128,7 +158,12 @@
           "provider": "Google",
           "specialty": "Long-context research synthesis, multimodal grounding & strict verification",
           "compositeScore": 91.8,
-          "breakdown": { "objective": 93, "elo": 92, "efficiency": 89, "adoption": 89 },
+          "breakdown": {
+            "objective": 93,
+            "elo": 92,
+            "efficiency": 89,
+            "adoption": 89
+          },
           "keyMetric": "1M+ Context / Top Multimodal Grounding",
           "unitCost": "Mid-High",
           "speed": "Fast (Neon) / Thorough (Carbon)",
@@ -174,7 +209,12 @@
         "Hidden reasoning-token inflation significantly raises True Cost-per-Task on max tiers",
         "Free API tiers are unsafe for confidential client briefs unless ZDR is verified"
       ],
-      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "Hugging Face Hub"]
+      "sources": [
+        "Artificial Analysis",
+        "LMArena",
+        "OpenRouter",
+        "Hugging Face Hub"
+      ]
     },
     {
       "id": "web-ui-3d",
@@ -191,7 +231,12 @@
           "provider": "OpenAI",
           "specialty": "Semantic HTML, pixel-tight layout precision & interactive Three.js / WebGL 3D canvases",
           "compositeScore": 93.8,
-          "breakdown": { "elo": 96, "objective": 94, "efficiency": 86, "adoption": 94 },
+          "breakdown": {
+            "elo": 96,
+            "objective": 94,
+            "efficiency": 86,
+            "adoption": 94
+          },
           "keyMetric": "1370-1430+ DesignArena Web & 3D Elo",
           "unitCost": "High",
           "speed": "Moderate-Fast",
@@ -203,7 +248,12 @@
           "provider": "Anthropic",
           "specialty": "Typography hierarchy, clean Tailwind CSS craft & high-taste frontend UX",
           "compositeScore": 92.5,
-          "breakdown": { "elo": 95, "objective": 92, "efficiency": 85, "adoption": 93 },
+          "breakdown": {
+            "elo": 95,
+            "objective": 92,
+            "efficiency": 85,
+            "adoption": 93
+          },
           "keyMetric": "Top DesignArena UI & LMArena WebDev",
           "unitCost": "High",
           "speed": "Moderate",
@@ -215,7 +265,12 @@
           "provider": "Google / Meta",
           "specialty": "Rapid interactive dashboards, landing pages & responsive UI component systems",
           "compositeScore": 89.7,
-          "breakdown": { "elo": 91, "objective": 89, "efficiency": 90, "adoption": 85 },
+          "breakdown": {
+            "elo": 91,
+            "objective": 89,
+            "efficiency": 90,
+            "adoption": 85
+          },
           "keyMetric": "Top-Tier DesignArena Component Elo",
           "unitCost": "Mid",
           "speed": "Fast",
@@ -261,7 +316,11 @@
         "Complex multi-page production apps still need iterative human visual verification",
         "Open-weight models lag flagships on subtle typography & bespoke motion polish"
       ],
-      "sources": ["DesignArena", "LMArena", "Artificial Analysis"]
+      "sources": [
+        "DesignArena",
+        "LMArena",
+        "Artificial Analysis"
+      ]
     },
     {
       "id": "image-generation",
@@ -278,7 +337,12 @@
           "provider": "OpenAI",
           "specialty": "Strict multi-object prompt adherence, legible typography & commercial photorealism",
           "compositeScore": 94.1,
-          "breakdown": { "elo": 97, "objective": 95, "efficiency": 82, "adoption": 94 },
+          "breakdown": {
+            "elo": 97,
+            "objective": 95,
+            "efficiency": 82,
+            "adoption": 94
+          },
           "keyMetric": "#1 AA Image Arena & LMArena Image",
           "unitCost": "Premium per 1K images",
           "speed": "Moderate",
@@ -290,7 +354,12 @@
           "provider": "Google",
           "specialty": "Fast high-fidelity generation & versatile single/multi-image conversational editing",
           "compositeScore": 92.6,
-          "breakdown": { "elo": 94, "objective": 92, "efficiency": 91, "adoption": 90 },
+          "breakdown": {
+            "elo": 94,
+            "objective": 92,
+            "efficiency": 91,
+            "adoption": 90
+          },
           "keyMetric": "Top OpenRouter Image Usage & Speed",
           "unitCost": "Mid (High Speed/Cost Ratio)",
           "speed": "Very Fast",
@@ -302,7 +371,12 @@
           "provider": "Black Forest Labs",
           "specialty": "Fine material textures, structural anatomy & consistent commercial art direction",
           "compositeScore": 91.2,
-          "breakdown": { "elo": 92, "objective": 91, "efficiency": 89, "adoption": 91 },
+          "breakdown": {
+            "elo": 92,
+            "objective": 91,
+            "efficiency": 89,
+            "adoption": 91
+          },
           "keyMetric": "Top Texture & Brand-Consistency Elo",
           "unitCost": "Mid-Low via fal.ai",
           "speed": "Fast",
@@ -348,7 +422,12 @@
         "No unlimited $0 Cloud API exists for automated high-res batch production",
         "Local ComfyUI LoRA workflows require >=12-24GB VRAM for comfortable iteration speed"
       ],
-      "sources": ["Artificial Analysis", "LMArena", "OpenRouter", "fal.ai"]
+      "sources": [
+        "Artificial Analysis",
+        "LMArena",
+        "OpenRouter",
+        "fal.ai"
+      ]
     },
     {
       "id": "video-generation",
@@ -365,7 +444,12 @@
           "provider": "KlingAI",
           "specialty": "Cinematic photorealism, camera choreography & top blind-Elo T2V + I2V fidelity",
           "compositeScore": 93.7,
-          "breakdown": { "elo": 97, "objective": 93, "efficiency": 85, "adoption": 92 },
+          "breakdown": {
+            "elo": 97,
+            "objective": 93,
+            "efficiency": 85,
+            "adoption": 92
+          },
           "keyMetric": "#1 AA Video Arena (~1269 T2V / ~1246 I2V Elo)",
           "unitCost": "Premium per 5-10s clip",
           "speed": "Moderate",
@@ -377,7 +461,12 @@
           "provider": "Meta",
           "specialty": "Top real-world OpenRouter production volume, smooth motion & consistent physics",
           "compositeScore": 92.4,
-          "breakdown": { "elo": 95, "objective": 91, "efficiency": 86, "adoption": 95 },
+          "breakdown": {
+            "elo": 95,
+            "objective": 91,
+            "efficiency": 86,
+            "adoption": 95
+          },
           "keyMetric": "#1 OpenRouter Video Usage (~1262 T2V Elo)",
           "unitCost": "Mid-High via OpenRouter",
           "speed": "Moderate-Fast",
@@ -389,7 +478,12 @@
           "provider": "PixVerse / Alibaba / Google",
           "specialty": "Top I2V adherence (PixVerse), fast scaling (Wan 3.0) & synchronized native audio (Veo 3.1)",
           "compositeScore": 90.1,
-          "breakdown": { "elo": 91, "objective": 90, "efficiency": 89, "adoption": 88 },
+          "breakdown": {
+            "elo": 91,
+            "objective": 90,
+            "efficiency": 89,
+            "adoption": 88
+          },
           "keyMetric": "~1208 Elo (PixVerse) / Top 3 OpenRouter (Wan/Veo)",
           "unitCost": "Mid (Fast/Lite tiers available)",
           "speed": "Fast (Veo Lite / Wan)",
@@ -435,7 +529,12 @@
         "Highest per-asset API cost of any modality; free tiers are watermarked and non-commercial",
         "Local video generation demands 16-24GB+ VRAM and slow render times on consumer hardware"
       ],
-      "sources": ["Artificial Analysis", "OpenRouter", "VBench", "fal.ai"]
+      "sources": [
+        "Artificial Analysis",
+        "OpenRouter",
+        "VBench",
+        "fal.ai"
+      ]
     },
     {
       "id": "voice-tts",
@@ -452,7 +551,12 @@
           "provider": "Alibaba",
           "specialty": "Human-like vocal naturalness & top Provider Voice Arena Elo",
           "compositeScore": 93.2,
-          "breakdown": { "elo": 97, "objective": 91, "efficiency": 88, "adoption": 88 },
+          "breakdown": {
+            "elo": 97,
+            "objective": 91,
+            "efficiency": 88,
+            "adoption": 88
+          },
           "keyMetric": "#1 AA TTS Arena (~1365 Elo)",
           "unitCost": "Low-Mid per 1M chars",
           "speed": "Fast",
@@ -464,7 +568,12 @@
           "provider": "ElevenLabs",
           "specialty": "Expressive voice acting, emotional control, dubbing & creator studio polish",
           "compositeScore": 92.3,
-          "breakdown": { "elo": 95, "objective": 92, "efficiency": 84, "adoption": 96 },
+          "breakdown": {
+            "elo": 95,
+            "objective": 92,
+            "efficiency": 84,
+            "adoption": 96
+          },
           "keyMetric": "~1347 Elo / Industry Creator Standard",
           "unitCost": "Premium",
           "speed": "Very Fast (Turbo)",
@@ -476,7 +585,12 @@
           "provider": "Mistral",
           "specialty": "Crisp multilingual narration & low-latency conversational synthesis",
           "compositeScore": 90.6,
-          "breakdown": { "elo": 94, "objective": 90, "efficiency": 89, "adoption": 81 },
+          "breakdown": {
+            "elo": 94,
+            "objective": 90,
+            "efficiency": 89,
+            "adoption": 81
+          },
           "keyMetric": "~1344 Elo (Dec 2026 Release)",
           "unitCost": "Low-Mid",
           "speed": "Very Fast",
@@ -522,7 +636,11 @@
         "Commercial voice-cloning rights require careful license checks on free/freemium tiers",
         "Streaming TTFA latency varies significantly across providers for live voice agents"
       ],
-      "sources": ["Artificial Analysis", "OpenRouter", "Hugging Face Hub"]
+      "sources": [
+        "Artificial Analysis",
+        "OpenRouter",
+        "Hugging Face Hub"
+      ]
     },
     {
       "id": "stt-transcription",
@@ -539,7 +657,12 @@
           "provider": "Alibaba / FunAudio",
           "specialty": "Lowest batch Word Error Rate across multi-accent real-world audio",
           "compositeScore": 93.5,
-          "breakdown": { "objective": 97, "elo": 0, "efficiency": 90, "adoption": 88 },
+          "breakdown": {
+            "objective": 97,
+            "elo": 0,
+            "efficiency": 90,
+            "adoption": 88
+          },
           "keyMetric": "~1.67% AA-WER (Category Leader)",
           "unitCost": "Very Low per audio hour",
           "speed": "Very Fast",
@@ -551,7 +674,12 @@
           "provider": "ElevenLabs / Microsoft",
           "specialty": "Production subtitles, noisy podcasts & multi-accent client recordings",
           "compositeScore": 91.9,
-          "breakdown": { "objective": 94, "elo": 0, "efficiency": 89, "adoption": 90 },
+          "breakdown": {
+            "objective": 94,
+            "elo": 0,
+            "efficiency": 89,
+            "adoption": 90
+          },
           "keyMetric": "~1.9-2.0% AA-WER",
           "unitCost": "Low",
           "speed": "Fast",
@@ -563,7 +691,12 @@
           "provider": "Mistral",
           "specialty": "Fast transcription bundled with strong multi-speaker separation",
           "compositeScore": 90.3,
-          "breakdown": { "objective": 91, "elo": 0, "efficiency": 91, "adoption": 87 },
+          "breakdown": {
+            "objective": 91,
+            "elo": 0,
+            "efficiency": 91,
+            "adoption": 87
+          },
           "keyMetric": "Top-Tier WER + #2 Diarization",
           "unitCost": "Very Low",
           "speed": "Ultra-Fast",
@@ -609,7 +742,11 @@
         "Streaming vs. batch endpoints behave differently—always match mode to live vs. post-production",
         "Free hosted Whisper endpoints should never be used for confidential client calls"
       ],
-      "sources": ["Artificial Analysis", "Hugging Face Hub", "fal.ai"]
+      "sources": [
+        "Artificial Analysis",
+        "Hugging Face Hub",
+        "fal.ai"
+      ]
     },
     {
       "id": "bulk-automation",
@@ -626,7 +763,12 @@
           "provider": "DeepSeek",
           "specialty": "Lowest blended cost for high-volume classification, scraping, JSON & agent loops",
           "compositeScore": 93.4,
-          "breakdown": { "efficiency": 97, "objective": 88, "adoption": 95, "elo": 0 },
+          "breakdown": {
+            "efficiency": 97,
+            "objective": 88,
+            "adoption": 95,
+            "elo": 0
+          },
           "keyMetric": "Top OpenRouter Token Share & HF Trending",
           "unitCost": "Ultra-Low (Pennies/1M tokens)",
           "speed": "Very Fast",
@@ -638,7 +780,12 @@
           "provider": "OpenAI / Google",
           "specialty": "Fastest Time-per-Task & high-reliability routine agent tool execution",
           "compositeScore": 92.1,
-          "breakdown": { "efficiency": 95, "objective": 92, "adoption": 88, "elo": 0 },
+          "breakdown": {
+            "efficiency": 95,
+            "objective": 92,
+            "adoption": 88,
+            "elo": 0
+          },
           "keyMetric": "Lowest AA Time-per-Task Leader",
           "unitCost": "Low",
           "speed": "Ultra-Fast",
@@ -650,7 +797,12 @@
           "provider": "Alibaba / NVIDIA",
           "specialty": "Lowest Time-to-First-Token latency & crisp structured data extraction",
           "compositeScore": 89.8,
-          "breakdown": { "efficiency": 94, "objective": 87, "adoption": 87, "elo": 0 },
+          "breakdown": {
+            "efficiency": 94,
+            "objective": 87,
+            "adoption": 87,
+            "elo": 0
+          },
           "keyMetric": "Lowest TTFT Latency Tier",
           "unitCost": "Ultra-Low",
           "speed": "Instant TTFT",
@@ -696,7 +848,11 @@
         "Free endpoints lack guaranteed uptime SLAs for live client-facing webhooks",
         "Ultra-small models need strict JSON schemas or they drift on multi-step prompts"
       ],
-      "sources": ["OpenRouter", "Artificial Analysis", "Hugging Face Hub"]
+      "sources": [
+        "OpenRouter",
+        "Artificial Analysis",
+        "Hugging Face Hub"
+      ]
     }
   ]
 }
