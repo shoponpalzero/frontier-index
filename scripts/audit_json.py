@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Frontier Pulse — Strict Schema Auditor, URL Provenance Guard,
+Frontier Index — Strict Schema Auditor, URL Provenance Guard,
 Deterministic 100-Point Scorer, and Replacement Gate Engine.
 
 Exit codes:
@@ -352,7 +352,7 @@ def audit_data_dir(
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Frontier Pulse JSON & Provenance Auditor")
+    parser = argparse.ArgumentParser(description="Frontier Index JSON & Provenance Auditor")
     parser.add_argument("--mode", choices=["scout", "merge", "all"], default="all")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     args = parser.parse_args(argv)

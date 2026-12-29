@@ -1,4 +1,4 @@
-name: Frontier Pulse — 3-Day Scout
+name: Frontier Index — 3-Day Scout
 
 on:
   schedule:
@@ -16,7 +16,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: frontier-pulse-state
+  group: frontier-index-state
   cancel-in-progress: false
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
       - name: Write Job Summary
         if: always()
         run: |
-          echo "## Frontier Pulse — 3-Day Scout Run" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Frontier Index — 3-Day Scout Run" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           if [ -f scout_output.log ]; then
             echo '```text' >> "$GITHUB_STEP_SUMMARY"
@@ -81,8 +81,8 @@ jobs:
       - name: Commit & push autonomous update to main
         if: ${{ inputs.dry_run != true }}
         run: |
-          git config user.name "frontier-pulse-bot"
-          git config user.email "frontier-pulse-bot@users.noreply.github.com"
+          git config user.name "frontier-index-bot"
+          git config user.email "frontier-index-bot@users.noreply.github.com"
           git add data/ reports/ assets/logos/
           if git diff --cached --quiet; then
             echo "No data or report changes to commit."
@@ -101,7 +101,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TITLE="Frontier Pulse: Pipeline Health Alert"
+          TITLE="Frontier Index: Pipeline Health Alert"
           BODY="The **3-Day Scout** workflow failed on run #${{ github.run_number }} ([View Logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). Check \`GEMINI_API_KEY\`, upstream API availability, or audit validation errors."
           ISSUE_NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$ISSUE_NUM" ]; then

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Frontier Pulse — Self-Healing Brand Logo Pool Engine (`assets/logos/` + `data/logo_registry.json`)
+Frontier Index — Self-Healing Brand Logo Pool Engine (`assets/logos/` + `data/logo_registry.json`)
 
 3-Tier Sanctioned Cascade:
   Tier 1: @lobehub/icons-static-svg (MIT, 1,000+ normalized square AI brand SVGs; prefers *-color.svg)
@@ -459,7 +459,7 @@ def sync_logo_pool(
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Frontier Pulse Brand Logo Pool Sync")
+    parser = argparse.ArgumentParser(description="Frontier Index Brand Logo Pool Sync")
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--force", action="store_true", help="Re-fetch and re-sanitize all active logos")
     args = parser.parse_args(argv)

@@ -1,5 +1,5 @@
 (() => {
-  const THEME_KEY = "frontier-pulse-color-scheme";
+  const THEME_KEY = "frontier-index-color-scheme";
 
   /* ------------------------------------------------------------------------
      Dynamic Brand Logo Pool Resolver (Model-First -> Parent Lab -> Monogram)
@@ -229,7 +229,7 @@
         name: cat.ultraCheapPrivateApi.model,
         shortName: cleanChartLabel(cat.ultraCheapPrivateApi.model),
         provider: cat.ultraCheapPrivateApi.model,
-        tier: "Ultra-Cheap ZDR",
+        tier: "Budget Private Cloud",
         badgeCls: "badge-green",
         barColor: "var(--green)",
         specialty: cat.ultraCheapPrivateApi.specialty,
@@ -267,7 +267,7 @@
         name: cat.freeCloudApi.model,
         shortName: cleanChartLabel(cat.freeCloudApi.model),
         provider: cat.freeCloudApi.provider,
-        tier: "Free Cloud API",
+        tier: "Free Cloud",
         badgeCls: "badge-accent",
         barColor: "var(--accent)",
         specialty: cat.freeCloudApi.specialty,
@@ -300,9 +300,9 @@
 
     /* Safely spaced inside viewBox 0..580 so zero labels ever clip on left or right */
     const nodes = [
-      { name: cleanChartLabel(cat.freeCloudApi.model), full: cat.freeCloudApi.model, provider: cat.freeCloudApi.provider, score: cat.freeCloudApi.score, costX: 102, color: "var(--accent)", tier: "Free Cloud API", detail: cat.freeCloudApi.quota },
+      { name: cleanChartLabel(cat.freeCloudApi.model), full: cat.freeCloudApi.model, provider: cat.freeCloudApi.provider, score: cat.freeCloudApi.score, costX: 102, color: "var(--accent)", tier: "Free Cloud", detail: cat.freeCloudApi.quota },
       { name: cleanChartLabel(cat.localGpuOpenWeight.model), full: cat.localGpuOpenWeight.model, provider: cat.localGpuOpenWeight.model, score: cat.localGpuOpenWeight.score, costX: 184, color: "var(--violet)", tier: `Local GPU (${cat.localGpuOpenWeight.vramTier})`, detail: cat.localGpuOpenWeight.runtime },
-      { name: cleanChartLabel(cat.ultraCheapPrivateApi.model), full: cat.ultraCheapPrivateApi.model, provider: cat.ultraCheapPrivateApi.model, score: cat.ultraCheapPrivateApi.score, costX: 270, color: "var(--green)", tier: "Ultra-Cheap ZDR", detail: cat.ultraCheapPrivateApi.unitCost },
+      { name: cleanChartLabel(cat.ultraCheapPrivateApi.model), full: cat.ultraCheapPrivateApi.model, provider: cat.ultraCheapPrivateApi.model, score: cat.ultraCheapPrivateApi.score, costX: 270, color: "var(--green)", tier: "Budget Private Cloud", detail: cat.ultraCheapPrivateApi.unitCost },
       { name: cleanChartLabel(cat.podium[2].name), full: cat.podium[2].name, provider: cat.podium[2].provider, score: cat.podium[2].compositeScore, costX: 368, color: "var(--gold)", tier: "Flagship #3", detail: cat.podium[2].keyMetric },
       { name: cleanChartLabel(cat.podium[1].name), full: cat.podium[1].name, provider: cat.podium[1].provider, score: cat.podium[1].compositeScore, costX: 442, color: "var(--gold)", tier: "Flagship #2", detail: cat.podium[1].keyMetric },
       { name: cleanChartLabel(cat.podium[0].name), full: cat.podium[0].name, provider: cat.podium[0].provider, score: cat.podium[0].compositeScore, costX: 512, color: "var(--gold)", tier: "Flagship #1", detail: cat.podium[0].keyMetric }
@@ -322,8 +322,8 @@
       <line x1="50" y1="238" x2="558" y2="238" stroke="var(--border-strong)"/>
       <text x="102" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">$0 Free</text>
       <text x="184" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">Local GPU</text>
-      <text x="270" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">Ultra-Cheap API</text>
-      <text x="442" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">Flagship Tier ($–$$$)</text>
+      <text x="270" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">Budget Private Cloud</text>
+      <text x="442" y="258" text-anchor="middle" font-size="10" fill="var(--ink-3)">Flagship Models ($–$$$)</text>
       <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7"/>
       ${nodes.map((n, idx) => {
         const y = mapY(n.score);
@@ -387,7 +387,7 @@
         <p>For production margins, <strong>${esc(cat.ultraCheapPrivateApi.model)}</strong> captures <strong>${Math.round((cat.ultraCheapPrivateApi.score / cat.podium[0].compositeScore) * 100)}%</strong> of flagship quality via private ZDR APIs, while <strong>${esc(cat.localGpuOpenWeight.model)}</strong> handles offline execution on <strong>${esc(cat.localGpuOpenWeight.vramTier)}</strong>.</p>
       </div>
       <div class="story-card">
-        <h3>Two-Tier Pipeline Cost Visual</h3>
+        <h3>Two-Tier Model Stack Cost Visual</h3>
         <p><strong>Draft:</strong> ${esc(cat.twoTierRecipe.draftStep)}.</p>
         <p><strong>Finish:</strong> ${esc(cat.twoTierRecipe.expertStep)}.</p>
         <div class="sv-stack">
@@ -609,7 +609,7 @@
             ${labLogo(f.model, f.provider, 38)}
             <div class="stp-copy">
               <div class="stp-badges">
-                <span class="badge badge-accent">Free Cloud API / Freemium</span>
+                <span class="badge badge-accent">Free Cloud</span>
                 <span class="badge ${safeBadgeClass(f.clientSafe)}">${esc(f.clientSafe)}</span>
               </div>
               <div class="stp-model">${esc(f.model)}</div>
@@ -635,7 +635,7 @@
             ${labLogo(u.model, u.provider, 38)}
             <div class="stp-copy">
               <div class="stp-badges">
-                <span class="badge badge-green">Ultra-Cheap Private Cloud API</span>
+                <span class="badge badge-green">Budget Private Cloud (ZDR)</span>
                 <span class="badge badge-green">${esc(u.clientSafe)}</span>
               </div>
               <div class="stp-model">${esc(u.model)}</div>
@@ -661,7 +661,7 @@
           ${labLogo(l.model, l.hfRepo || "", 38)}
           <div class="stp-copy">
             <div class="stp-badges">
-              <span class="badge badge-violet">Local GPU Open-Weight</span>
+              <span class="badge badge-violet">Local GPU</span>
               <span class="badge badge-violet">${esc(l.vramTier)}</span>
             </div>
             <div class="stp-model">${esc(l.model)}</div>
@@ -711,7 +711,7 @@
               <span class="badge ${c.priority === "P1 Core" ? "badge-gold" : "badge-accent"}">${esc(c.priority)}</span>
             </div>
             <div class="sc-tabs" role="group" aria-label="Select track for ${esc(c.shortLabel)}">
-              ${[["flagship","Flagship Top 3"],["free","Free Cloud"],["cheap","Ultra-Cheap ZDR"],["local","Local GPU"]].map(([k, lbl]) =>
+              ${[["flagship","Flagship Models"],["free","Free Cloud"],["cheap","Budget Private Cloud"],["local","Local GPU"]].map(([k, lbl]) =>
                 `<button type="button" class="sc-tab ${tab === k ? "is-active" : ""}" data-sc-cid="${c.id}" data-sc-tab="${k}">${lbl}</button>`
               ).join("")}
             </div>
@@ -719,7 +719,7 @@
           <div class="sc-body">
             ${renderCardTabBody(c, tab)}
             <div class="recipe-strip">
-              <div><strong>Two-Tier Pipeline:</strong> ${esc(c.twoTierRecipe.draftStep)} <strong>→</strong> ${esc(c.twoTierRecipe.expertStep)}</div>
+              <div><strong>Two-Tier Model Stack:</strong> ${esc(c.twoTierRecipe.draftStep)} <strong>→</strong> ${esc(c.twoTierRecipe.expertStep)}</div>
               <span class="badge badge-green">${esc(c.twoTierRecipe.estimatedSavings)}</span>
             </div>
           </div>
@@ -805,7 +805,7 @@
     if (!state.replaced.entries.length) {
       repEl.innerHTML = `
         <div class="empty-box">
-          <h3>Cycle 1 Baseline Active — No Displaced Models Yet</h3>
+          <h3>Cycle 1 Baseline Active — No Ranking Changes Yet</h3>
           <p>${esc(state.replaced.note)}</p>
           <span class="badge badge-mono">Next Scheduled Merge: ${esc(state.meta?.nextMergeDate || "2027-01-14")}</span>
         </div>

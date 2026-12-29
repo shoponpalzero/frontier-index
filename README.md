@@ -1,14 +1,14 @@
-# Frontier Pulse
+# Frontier Index
 
-**Live Dashboard:** [https://shoponpalzero.github.io/frontier-pulse/](https://shoponpalzero.github.io/frontier-pulse/)
+**Live Dashboard:** [https://shoponpalzero.github.io/frontier-index/](https://shoponpalzero.github.io/frontier-index/)
 
-Data-backed, autonomously updated AI model intelligence across **8 high-data-coverage categories** and **4 deployment tracks**:
-1. **Flagship Top 3** (max quality & reliability)
-2. **Free Cloud API / Freemium** (`$0` experimentation & prototyping)
-3. **Ultra-Cheap Private Cloud API (ZDR)** (pennies/1M tokens or per-run serverless GPUs for client-safe pipelines)
-4. **Local GPU Open-Weight** (exact VRAM tier, license & runtime for offline execution)
+Evidence-based, autonomously updated AI model intelligence across **8 high-data-coverage categories** and **4 deployment tracks**:
+1. **Flagship Models** (performance-first top 3 for max quality & reliability)
+2. **Free Cloud** (`$0` free cloud APIs and freemium experimentation within free quotas)
+3. **Budget Private Cloud** (cost-efficient, zero-data-retention private cloud APIs & serverless GPUs)
+4. **Local GPU** (self-hosted open-weight models with exact VRAM tier, license & runtime)
 
-Plus **Two-Tier Workflow Recipes** (draft cheap -> polish with flagship), **Unique Niche Specialists**, **3-Day Future-Watch Signals**, and a **Recently Replaced Models Log**.
+Plus **Two-Tier Model Stack** recommendations (draft cheap -> polish with flagship), **Unique Niche Specialists**, **Frontier Watch (3-Day Signals)**, and **Ranking Changes**.
 
 ## Autonomous Architecture (v2.1 Hardened)
 
