@@ -542,44 +542,54 @@ def call_gemini_json(
         plan.append((m, False))
 
     last_err: Optional[Exception] = None
-    for candidate_model, use_search in plan:
-        try:
-            t0 = time.monotonic()
-            print(
-                f"[GEMINI] calling model={candidate_model} search={use_search}",
-                flush=True,
-            )
-            kwargs: Dict[str, Any] = {
-                "model": candidate_model,
-                "input": prompt,
-                "generation_config": {"thinking_level": "low"},
-                "response_format": {
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": json_schema,
-                },
-            }
-            if use_search:
-                kwargs["tools"] = [{"type": "google_search"}]
+    for round_idx in range(2):
+        saw_transient_503 = False
+        for candidate_model, use_search in plan:
+            try:
+                t0 = time.monotonic()
+                print(
+                    f"[GEMINI] calling model={candidate_model} search={use_search}",
+                    flush=True,
+                )
+                kwargs: Dict[str, Any] = {
+                    "model": candidate_model,
+                    "input": prompt,
+                    "generation_config": {"thinking_level": "low"},
+                    "response_format": {
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": json_schema,
+                    },
+                }
+                if use_search:
+                    kwargs["tools"] = [{"type": "google_search"}]
 
-            interaction = client.interactions.create(**kwargs)
-            raw_text = _extract_interaction_text(interaction)
-            elapsed = time.monotonic() - t0
-            print(
-                f"[GEMINI OK] model={candidate_model} search={use_search} elapsed={elapsed:.1f}s",
-                flush=True,
-            )
-            cleaned = raw_text.strip()
-            if cleaned.startswith("```"):
-                cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
-            return json.loads(cleaned)
-        except Exception as exc:
-            last_err = exc
-            print(
-                f"[GEMINI WARN] model={candidate_model} search={use_search} err={str(exc)[:300]}",
-                file=sys.stderr,
-                flush=True,
-            )
+                interaction = client.interactions.create(**kwargs)
+                raw_text = _extract_interaction_text(interaction)
+                elapsed = time.monotonic() - t0
+                print(
+                    f"[GEMINI OK] model={candidate_model} search={use_search} elapsed={elapsed:.1f}s",
+                    flush=True,
+                )
+                cleaned = raw_text.strip()
+                if cleaned.startswith("```"):
+                    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL)
+                return json.loads(cleaned)
+            except Exception as exc:
+                last_err = exc
+                err_s = str(exc)
+                if "503" in err_s or "service_unavailable" in err_s.lower() or "high demand" in err_s.lower():
+                    saw_transient_503 = True
+                print(
+                    f"[GEMINI WARN] model={candidate_model} search={use_search} err={err_s[:300]}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+        if round_idx == 0 and saw_transient_503:
+            print("[GEMINI RETRY] Transient 503 across fallback chain; sleeping 8s before second pass...", flush=True)
+            time.sleep(8)
+        else:
+            break
     raise RuntimeError(f"Gemini call failed across fallback chain {candidates}: {last_err}")
 
 
