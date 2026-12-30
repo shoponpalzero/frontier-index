@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0",
-  "lastSynced": "2026-12-28",
+  "schemaVersion": "1.1",
+  "lastSynced": "2026-12-30",
   "attribution": {
     "primary": {
       "name": "LobeHub Icons",
@@ -240,189 +240,432 @@
       "label": "Alibaba Cloud",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/alibaba-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/alibaba.svg",
+      "darkFile": "assets/logos/alibaba.svg",
+      "adaptiveFile": "assets/logos/alibaba.svg",
+      "svgHash8": "c3c4e6af",
+      "contrast": {
+        "light": 3.03,
+        "dark": 4.67,
+        "threshold": 3.0
+      }
     },
     "anthropic": {
       "file": "assets/logos/anthropic.svg",
       "label": "Anthropic",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/anthropic.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/anthropic.svg",
+      "darkFile": "assets/logos/dark/anthropic.svg",
+      "adaptiveFile": "assets/logos/adaptive/anthropic.svg",
+      "svgHash8": "3555bbee",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "bfl": {
       "file": "assets/logos/bfl.svg",
       "label": "Black Forest Labs",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/bfl.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/bfl.svg",
+      "darkFile": "assets/logos/dark/bfl.svg",
+      "adaptiveFile": "assets/logos/adaptive/bfl.svg",
+      "svgHash8": "15474722",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "claude": {
       "file": "assets/logos/claude.svg",
       "label": "Claude (Anthropic)",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/claude-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/claude.svg",
+      "darkFile": "assets/logos/claude.svg",
+      "adaptiveFile": "assets/logos/claude.svg",
+      "svgHash8": "10aee5cd",
+      "contrast": {
+        "light": 3.12,
+        "dark": 4.54,
+        "threshold": 3.0
+      }
     },
     "deepseek": {
       "file": "assets/logos/deepseek.svg",
       "label": "DeepSeek",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/deepseek-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/deepseek.svg",
+      "darkFile": "assets/logos/deepseek.svg",
+      "adaptiveFile": "assets/logos/deepseek.svg",
+      "svgHash8": "9e290082",
+      "contrast": {
+        "light": 4.33,
+        "dark": 3.27,
+        "threshold": 3.0
+      }
     },
     "elevenlabs": {
       "file": "assets/logos/elevenlabs.svg",
       "label": "ElevenLabs",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/elevenlabs.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/elevenlabs.svg",
+      "darkFile": "assets/logos/dark/elevenlabs.svg",
+      "adaptiveFile": "assets/logos/adaptive/elevenlabs.svg",
+      "svgHash8": "a99d8270",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "fal": {
       "file": "assets/logos/fal.svg",
       "label": "fal.ai",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/fal-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/fal.svg",
+      "darkFile": "assets/logos/fal.svg",
+      "adaptiveFile": "assets/logos/fal.svg",
+      "svgHash8": "250b4a7e",
+      "contrast": {
+        "light": 4.48,
+        "dark": 3.16,
+        "threshold": 3.0
+      }
     },
     "fishaudio": {
       "file": "assets/logos/fishaudio.svg",
       "label": "Fish Audio",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/fishaudio.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/fishaudio.svg",
+      "darkFile": "assets/logos/dark/fishaudio.svg",
+      "adaptiveFile": "assets/logos/adaptive/fishaudio.svg",
+      "svgHash8": "005fcc6d",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "flux": {
       "file": "assets/logos/flux.svg",
       "label": "FLUX (Black Forest Labs)",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/flux.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/flux.svg",
+      "darkFile": "assets/logos/dark/flux.svg",
+      "adaptiveFile": "assets/logos/adaptive/flux.svg",
+      "svgHash8": "5deafac6",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "gemini": {
       "file": "assets/logos/gemini.svg",
       "label": "Google Gemini",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/gemini-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/gemini.svg",
+      "darkFile": "assets/logos/gemini.svg",
+      "adaptiveFile": "assets/logos/gemini.svg",
+      "svgHash8": "344a688a",
+      "contrast": {
+        "light": 3.52,
+        "dark": 8.28,
+        "threshold": 3.0
+      }
     },
     "gemma": {
       "file": "assets/logos/gemma.svg",
       "label": "Google Gemma",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/gemma-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/gemma.svg",
+      "darkFile": "assets/logos/gemma.svg",
+      "adaptiveFile": "assets/logos/gemma.svg",
+      "svgHash8": "a8221004",
+      "contrast": {
+        "light": 4.27,
+        "dark": 8.3,
+        "threshold": 3.0
+      }
     },
     "google": {
       "file": "assets/logos/google.svg",
       "label": "Google",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/google-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/google.svg",
+      "darkFile": "assets/logos/google.svg",
+      "adaptiveFile": "assets/logos/google.svg",
+      "svgHash8": "a45967cd",
+      "contrast": {
+        "light": 3.9,
+        "dark": 8.3,
+        "threshold": 3.0
+      }
     },
     "groq": {
       "file": "assets/logos/groq.svg",
       "label": "Groq",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/groq.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/groq.svg",
+      "darkFile": "assets/logos/dark/groq.svg",
+      "adaptiveFile": "assets/logos/adaptive/groq.svg",
+      "svgHash8": "92271526",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "huggingface": {
       "file": "assets/logos/huggingface.svg",
       "label": "Hugging Face",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/huggingface-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/huggingface.svg",
+      "darkFile": "assets/logos/huggingface.svg",
+      "adaptiveFile": "assets/logos/huggingface.svg",
+      "svgHash8": "87b0aa0e",
+      "contrast": {
+        "light": 11.1,
+        "dark": 9.78,
+        "threshold": 3.0
+      }
     },
     "kimi": {
       "file": "assets/logos/kimi.svg",
       "label": "Moonshot Kimi",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/kimi-color.svg",
-      "fetchedAt": "2026-12-28"
+      "fetchedAt": "2026-12-28",
+      "lightFile": "assets/logos/kimi.svg",
+      "darkFile": "assets/logos/dark/kimi.svg",
+      "adaptiveFile": "assets/logos/adaptive/kimi.svg",
+      "svgHash8": "9d1954bb",
+      "contrast": {
+        "light": 21.0,
+        "dark": 3.87,
+        "threshold": 3.0
+      }
     },
     "kling": {
       "file": "assets/logos/kling.svg",
       "label": "Kling AI",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/kling-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/kling.svg",
+      "darkFile": "assets/logos/kling.svg",
+      "adaptiveFile": "assets/logos/kling.svg",
+      "svgHash8": "a068f6c7",
+      "contrast": {
+        "light": 6.7,
+        "dark": 12.79,
+        "threshold": 3.0
+      }
     },
     "lightricks": {
       "file": "assets/logos/lightricks.svg",
       "label": "Lightricks",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/lightricks.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/lightricks.svg",
+      "darkFile": "assets/logos/dark/lightricks.svg",
+      "adaptiveFile": "assets/logos/adaptive/lightricks.svg",
+      "svgHash8": "e48d2942",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "liquid": {
       "file": "assets/logos/liquid.svg",
       "label": "Liquid AI",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/liquid.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/liquid.svg",
+      "darkFile": "assets/logos/dark/liquid.svg",
+      "adaptiveFile": "assets/logos/adaptive/liquid.svg",
+      "svgHash8": "a67dd92c",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "meta": {
       "file": "assets/logos/meta.svg",
       "label": "Meta",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/meta-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/meta.svg",
+      "darkFile": "assets/logos/meta.svg",
+      "adaptiveFile": "assets/logos/meta.svg",
+      "svgHash8": "c2acdb1a",
+      "contrast": {
+        "light": 5.4,
+        "dark": 3.77,
+        "threshold": 3.0
+      }
     },
     "mistral": {
       "file": "assets/logos/mistral.svg",
       "label": "Mistral AI",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/mistral-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/mistral.svg",
+      "darkFile": "assets/logos/mistral.svg",
+      "adaptiveFile": "assets/logos/mistral.svg",
+      "svgHash8": "b9a22884",
+      "contrast": {
+        "light": 4.97,
+        "dark": 10.1,
+        "threshold": 3.0
+      }
     },
     "nvidia": {
       "file": "assets/logos/nvidia.svg",
       "label": "NVIDIA",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/nvidia-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/light/nvidia.svg",
+      "darkFile": "assets/logos/nvidia.svg",
+      "adaptiveFile": "assets/logos/adaptive/nvidia.svg",
+      "svgHash8": "22dca2ab",
+      "contrast": {
+        "light": 2.46,
+        "dark": 5.76,
+        "threshold": 3.0
+      }
     },
     "openai": {
       "file": "assets/logos/openai.svg",
       "label": "OpenAI",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/openai.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/openai.svg",
+      "darkFile": "assets/logos/dark/openai.svg",
+      "adaptiveFile": "assets/logos/adaptive/openai.svg",
+      "svgHash8": "a9c8c403",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "openrouter": {
       "file": "assets/logos/openrouter.svg",
       "label": "OpenRouter",
-      "mode": "color",
-      "source": "lobehub/lobe-icons@1.107.0/openrouter-color.svg",
-      "fetchedAt": "2026-12-25"
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/openrouter.svg",
+      "fetchedAt": "2026-12-30",
+      "lightFile": "assets/logos/openrouter.svg",
+      "darkFile": "assets/logos/dark/openrouter.svg",
+      "adaptiveFile": "assets/logos/adaptive/openrouter.svg",
+      "svgHash8": "e1853040",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "pixverse": {
       "file": "assets/logos/pixverse.svg",
       "label": "PixVerse",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/pixverse-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/pixverse.svg",
+      "darkFile": "assets/logos/pixverse.svg",
+      "adaptiveFile": "assets/logos/pixverse.svg",
+      "svgHash8": "b15d83d8",
+      "contrast": {
+        "light": 8.89,
+        "dark": 7.02,
+        "threshold": 3.0
+      }
     },
     "qwen": {
       "file": "assets/logos/qwen.svg",
       "label": "Qwen (Alibaba)",
       "mode": "color",
       "source": "lobehub/lobe-icons@1.107.0/qwen-color.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/qwen.svg",
+      "darkFile": "assets/logos/dark/qwen.svg",
+      "adaptiveFile": "assets/logos/adaptive/qwen.svg",
+      "svgHash8": "ed068799",
+      "contrast": {
+        "light": 7.42,
+        "dark": 1.91,
+        "threshold": 3.0
+      }
     },
     "salesforce": {
       "file": "assets/logos/salesforce.svg",
       "label": "Salesforce",
       "mode": "mono",
       "source": "simple-icons/salesforce.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/salesforce.svg",
+      "darkFile": "assets/logos/dark/salesforce.svg",
+      "adaptiveFile": "assets/logos/adaptive/salesforce.svg",
+      "svgHash8": "a48ecd48",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     },
     "zai": {
       "file": "assets/logos/zai.svg",
       "label": "Z.AI (Zhipu)",
       "mode": "mono",
       "source": "lobehub/lobe-icons@1.107.0/zai.svg",
-      "fetchedAt": "2026-12-25"
+      "fetchedAt": "2026-12-25",
+      "lightFile": "assets/logos/zai.svg",
+      "darkFile": "assets/logos/dark/zai.svg",
+      "adaptiveFile": "assets/logos/adaptive/zai.svg",
+      "svgHash8": "37e9b635",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
     }
   },
   "unresolvedModels": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hermetic Unit Tests for Frontier Pulse v2.1 Backend CLI & Auditor.
+Hermetic Unit Tests for Frontier Index v2.1 Backend CLI & Auditor.
 Works with both `python -m unittest discover -s tests` and `pytest`.
 """
 
@@ -402,6 +402,8 @@ class TestLogoPoolSafety(unittest.TestCase):
             b'<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><path d="M0 0"/></svg>',
             b'<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><div>hi</div></foreignObject></svg>',
             b'<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.test/x.png"/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg"><style>@import url(https://evil.test/x.css);</style><path d="M0 0"/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:#fff;}</style><path d="M0 0"/></svg>',
             b'<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg/>',
             b'<svg xmlns="http://www.w3.org/2000/svg">' + (b"a" * 30000) + b"</svg>",
         ]
@@ -409,6 +411,32 @@ class TestLogoPoolSafety(unittest.TestCase):
             clean_bad, bad_err = logo_sync.sanitize_svg(payload)
             self.assertIsNone(clean_bad, f"Expected rejection for {payload[:40]!r}")
             self.assertIsNotNone(bad_err)
+
+        # Allowlisted adaptive <style> passes ONLY when allow_adaptive_style=True and no @import/url()
+        adapt_ok = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><style>@media (prefers-color-scheme: dark) { .fi-ink { fill: #F8FAFC !important; } }</style><path class="fi-ink" d="M0 0"/></svg>'
+        clean_adapt, err_adapt = logo_sync.sanitize_svg(adapt_ok, allow_adaptive_style=True)
+        self.assertIsNone(err_adapt)
+        self.assertIsNotNone(clean_adapt)
+        bad_adapt = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><style>@import url(https://evil.test/x.css);</style><path d="M0 0"/></svg>'
+        self.assertIsNotNone(logo_sync.sanitize_svg(bad_adapt, allow_adaptive_style=True)[1])
+
+    def test_wcag_contrast_engine_variants_and_layered_protection(self) -> None:
+        reg = json.loads((REPO_ROOT / "data" / "logo_registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(reg.get("schemaVersion"), "1.1")
+        icons = reg["icons"]
+        # Light-fail -> light variant; original kept in dark
+        self.assertEqual(icons["nvidia"]["lightFile"], "assets/logos/light/nvidia.svg")
+        self.assertEqual(icons["nvidia"]["darkFile"], "assets/logos/nvidia.svg")
+        # Dark-fail -> dark variant
+        self.assertEqual(icons["qwen"]["darkFile"], "assets/logos/dark/qwen.svg")
+        self.assertEqual(icons["kimi"]["darkFile"], "assets/logos/dark/kimi.svg")
+        self.assertEqual(icons["openai"]["darkFile"], "assets/logos/dark/openai.svg")
+        self.assertEqual(icons["openrouter"]["mode"], "mono")
+        self.assertEqual(icons["openrouter"]["darkFile"], "assets/logos/dark/openrouter.svg")
+        # Layered multicolor illustrations MUST NOT be flattened
+        for protected in ("huggingface", "mistral", "kling", "gemini", "google"):
+            self.assertEqual(icons[protected]["lightFile"], icons[protected]["file"])
+            self.assertEqual(icons[protected]["darkFile"], icons[protected]["file"])
 
     def test_logo_resolution_prefers_model_then_parent_lab(self) -> None:
         rules = logo_sync.DEFAULT_ALIAS_RULES

@@ -14,6 +14,22 @@
     return (clean.slice(0, 2) || "AI").toUpperCase();
   }
 
+  function getActiveColorScheme() {
+    const c = document.querySelector('meta[name="color-scheme"]')?.content || "light";
+    if (c === "light" || c === "dark") return c;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncLabLogoTheme() {
+    const scheme = getActiveColorScheme();
+    document.querySelectorAll("img.lab-logo-img[data-light][data-dark]").forEach((img) => {
+      const target = scheme === "dark" ? img.dataset.dark : img.dataset.light;
+      if (target && img.getAttribute("src") !== target) {
+        img.setAttribute("src", target);
+      }
+    });
+  }
+
   function resolveBrand(modelText, providerText = "") {
     const reg = state.logoRegistry;
     const mFull = String(modelText || "");
@@ -28,8 +44,11 @@
             if (hay.includes(String(kw).toLowerCase())) {
               const icon = reg.icons[rule.slug];
               if (icon && icon.file) {
+                const suffix = icon.svgHash8 ? `?v=${icon.svgHash8}` : "";
                 return {
                   file: icon.file,
+                  lightSrc: `./${icon.lightFile || icon.file}${suffix}`,
+                  darkSrc: `./${icon.darkFile || icon.file}${suffix}`,
                   label: icon.label || rule.label || pFull || mPrimary,
                   mode: icon.mode === "mono" ? "mono" : "color"
                 };
@@ -41,7 +60,7 @@
     }
 
     const fallbackLabel = pFull || mPrimary || "AI Model";
-    return { file: null, label: fallbackLabel, mode: "mono", monogram: makeMonogram(mPrimary || pFull) };
+    return { file: null, lightSrc: null, darkSrc: null, label: fallbackLabel, mode: "mono", monogram: makeMonogram(mPrimary || pFull) };
   }
 
   function labLogo(modelOrProvider, providerOrSize = "", maybeSize) {
@@ -60,7 +79,9 @@
     const title = esc(brand.label);
 
     if (brand.file) {
-      return `<span class="lab-logo" title="${title}" aria-label="${title}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px;"><img class="lab-logo-img" src="./${esc(brand.file)}" alt="${title}" data-mode="${brand.mode}" width="24" height="24" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lab-logo-fallback',textContent:'${monoText}'}))"></span>`;
+      const scheme = getActiveColorScheme();
+      const initialSrc = scheme === "dark" ? brand.darkSrc : brand.lightSrc;
+      return `<span class="lab-logo" title="${title}" aria-label="${title}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px;"><img class="lab-logo-img" src="${esc(initialSrc)}" data-light="${esc(brand.lightSrc)}" data-dark="${esc(brand.darkSrc)}" alt="${title}" data-mode="${brand.mode}" width="24" height="24" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lab-logo-fallback',textContent:'${monoText}'}))"></span>`;
     }
     return `<span class="lab-logo" title="${title}" aria-label="${title}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px;"><span class="lab-logo-fallback" aria-hidden="true">${monoText}</span></span>`;
   }
@@ -138,22 +159,21 @@
      Theme Toggle, Native Dialog & Accessible Tabs
      ------------------------------------------------------------------------ */
   function initThemeToggle() {
-    const getScheme = () => {
-      const c = document.querySelector('meta[name="color-scheme"]')?.content || "light";
-      if (c === "light" || c === "dark") return c;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    };
     const setScheme = (s) => {
       const m = document.querySelector('meta[name="color-scheme"]');
       if (m) m.content = s;
+      syncLabLogoTheme();
     };
     document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
-      const target = getScheme() === "dark" ? "light" : "dark";
+      const target = getActiveColorScheme() === "dark" ? "light" : "dark";
       setScheme(target);
       try { localStorage.setItem(THEME_KEY, target); } catch (_) {}
     });
     window.addEventListener("storage", (e) => {
       if (e.key === THEME_KEY) setScheme(e.newValue || "light");
+    });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      syncLabLogoTheme();
     });
   }
 

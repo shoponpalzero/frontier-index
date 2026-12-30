@@ -332,17 +332,28 @@ def audit_data_dir(
                 errors.append("logo_registry.json 'icons' must be a JSON object")
             else:
                 for slug, info in icons.items():
-                    rel_file = str(info.get("file") or "")
-                    if not rel_file.startswith("assets/logos/") or ".." in rel_file:
-                        errors.append(f"logo_registry.json '{slug}' has unsafe file path: {rel_file}")
-                        continue
-                    svg_path = repo_root / rel_file
-                    if not svg_path.exists():
-                        errors.append(f"logo_registry.json '{slug}' missing SVG file: {rel_file}")
-                        continue
-                    _, svg_err = sanitize_svg(svg_path.read_bytes())
-                    if svg_err:
-                        errors.append(f"Unsafe SVG in {rel_file}: {svg_err}")
+                    variant_specs = [
+                        ("file", False, True),
+                        ("lightFile", False, False),
+                        ("darkFile", False, False),
+                        ("adaptiveFile", True, False),
+                    ]
+                    for key, allow_style, required in variant_specs:
+                        rel_file = str(info.get(key) or "")
+                        if not rel_file:
+                            if required:
+                                errors.append(f"logo_registry.json '{slug}' missing required '{key}'")
+                            continue
+                        if not rel_file.startswith("assets/logos/") or ".." in rel_file:
+                            errors.append(f"logo_registry.json '{slug}' has unsafe {key} path: {rel_file}")
+                            continue
+                        svg_path = repo_root / rel_file
+                        if not svg_path.exists():
+                            errors.append(f"logo_registry.json '{slug}' missing SVG file ({key}): {rel_file}")
+                            continue
+                        _, svg_err = sanitize_svg(svg_path.read_bytes(), allow_adaptive_style=allow_style)
+                        if svg_err:
+                            errors.append(f"Unsafe SVG in {rel_file}: {svg_err}")
                     if info.get("mode") not in ("color", "mono"):
                         errors.append(f"logo_registry.json '{slug}' invalid mode: {info.get('mode')}")
         except Exception as exc:

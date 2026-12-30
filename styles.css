@@ -173,19 +173,11 @@ a:hover {
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: none;
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .lab-logo-img[data-mode="mono"] {
-  filter: brightness(0) invert(1);
-  opacity: 0.94;
-}
 @media (prefers-color-scheme: dark) {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .lab-logo {
     background: rgba(255, 255, 255, 0.07);
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: none;
-  }
-  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .lab-logo-img[data-mode="mono"] {
-    filter: brightness(0) invert(1);
-    opacity: 0.94;
   }
 }
 
