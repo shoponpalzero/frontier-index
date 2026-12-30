@@ -215,7 +215,7 @@ class TestFrontierIndexWeekly(unittest.TestCase):
                 for sym in ("◈", "✳", "◆", "❖", "✦"):
                     self.assertNotIn(sym, latest["markdownChat"])
                 self.assertIn("- **Qwen 4.5** —", latest["markdownChat"])
-                self.assertIn("| **Coding & Autonomous Agents** | **Claude Opus 5.6** —", latest["markdownChat"])
+                self.assertIn("| **Coding & Agents** | **Claude Opus 5.6** —", latest["markdownChat"])
                 self.assertTrue((self.tmp / "reports" / "2027-01-08_weekly.md").exists())
 
                 # 2) Second run same week -> idempotent skip, still 1 comment
