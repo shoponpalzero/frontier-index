@@ -122,12 +122,12 @@ def format_window_label(start: dt.date, end: dt.date) -> str:
 
 
 def sanitize_display_text(text: Any, max_len: int = 280) -> str:
-    """Escape raw HTML and strip stray @mentions so untrusted strings stay safe in public Issues."""
+    """Escape raw HTML angle brackets and strip stray @mentions so untrusted strings stay safe."""
     s = sanitize_untrusted_text(text, max_len=max_len)
     # Strip any @mentions (GitHub notification spam vector)
     s = re.sub(r"(?<!\w)@([A-Za-z0-9_-]{1,39})", r"\1", s)
-    # Escape HTML brackets cleanly so raw tags cannot inject into GitHub Markdown
-    s = html.escape(s, quote=False)
+    # Escape < and > so raw HTML tags cannot inject into Markdown while keeping '&' clean
+    s = s.replace("<", "&lt;").replace(">", "&gt;")
     return s
 
 
@@ -139,6 +139,37 @@ def safe_inline_link(url: Optional[str], label: Optional[str]) -> str:
     return f"[{clean_label}]({clean_url})"
 
 
+CHAT_GLYPH_MAP: Dict[str, str] = {
+    "claude": "✳",
+    "anthropic": "✳",
+    "gemini": "✦",
+    "gemma": "✦",
+    "google": "✦",
+    "openai": "◉",
+    "meta": "◈",
+    "qwen": "❖",
+    "alibaba": "❖",
+    "deepseek": "◆",
+    "mistral": "▦",
+    "nvidia": "▲",
+    "kling": "▶",
+    "pixverse": "▶",
+    "lightricks": "▶",
+    "flux": "✧",
+    "bfl": "✧",
+    "elevenlabs": "♪",
+    "fishaudio": "♪",
+    "openrouter": "⇄",
+    "huggingface": "☺",
+    "kimi": "☾",
+    "groq": "⚡",
+    "fal": "◇",
+    "zai": "⬡",
+    "liquid": "◐",
+    "salesforce": "☁",
+}
+
+
 def render_inline_icon(
     model_text: str,
     provider_text: str,
@@ -147,9 +178,10 @@ def render_inline_icon(
     pending_slugs: List[str],
 ) -> str:
     """
-    Resolve an AI lab logo from `logo_registry.json` and render surface-optimal markup:
-      - github: <picture> with lightFile/darkFile when variants differ, else plain <img>, with ?v=hash8
-      - chat:   standard Markdown ![Label](...adaptiveFile?v=hash8)
+    Resolve an AI lab logo from `logo_registry.json` and render surface-optimal inline markup:
+      - github: 16x16 <picture> with lightFile/darkFile when variants differ, else <img>, with ?v=hash8
+      - chat:   crisp inline Unicode brand glyph (no remote image URLs that trigger 'Tap to load',
+                oversized block images, or Mobile 'Preview unavailable' in Antigravity chat)
     Unresolved brands degrade cleanly to empty string (bold text only) and record a slug hint.
     """
     aliases = logo_registry.get("aliases") or []
@@ -169,16 +201,15 @@ def render_inline_icon(
 
     light_rel = str(info.get("lightFile") or info.get("file") or "")
     dark_rel = str(info.get("darkFile") or info.get("file") or "")
-    adapt_rel = str(info.get("adaptiveFile") or info.get("file") or "")
     if not light_rel:
         return ""
 
+    if surface == "chat":
+        glyph = CHAT_GLYPH_MAP.get(slug, "▪")
+        return f"{glyph} "
+
     light_url = f"{SITE_BASE_URL}/{light_rel}{suffix}"
     dark_url = f"{SITE_BASE_URL}/{dark_rel}{suffix}"
-    adapt_url = f"{SITE_BASE_URL}/{adapt_rel}{suffix}"
-
-    if surface == "chat":
-        return f"![{label}]({adapt_url}) "
 
     if light_rel != dark_rel:
         return (

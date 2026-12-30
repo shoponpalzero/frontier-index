@@ -204,7 +204,11 @@ class TestFrontierIndexWeekly(unittest.TestCase):
                 self.assertEqual(latest["revision"], 1)
                 self.assertEqual(latest["status"], "complete")
                 self.assertIn("#issuecomment-100", latest["githubIssueUrl"])
-                self.assertIn("assets/logos/adaptive/qwen.svg?v=", latest["markdownChat"])
+                # Antigravity markdownChat MUST NOT use external Markdown image URLs (avoids 'Tap to load' & Mobile 'Preview unavailable')
+                self.assertNotIn("![", latest["markdownChat"])
+                self.assertNotIn("&amp;", latest["markdownChat"])
+                self.assertIn("❖ **Qwen", latest["markdownChat"])
+                self.assertIn("✳ **Claude", latest["markdownChat"])
                 self.assertTrue((self.tmp / "reports" / "2027-01-08_weekly.md").exists())
 
                 # 2) Second run same week -> idempotent skip, still 1 comment
