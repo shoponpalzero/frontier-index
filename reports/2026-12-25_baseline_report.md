@@ -1,4 +1,4 @@
-# Frontier Pulse — Cycle 1 Baseline Report (2026-12-25)
+# Frontier Index — Cycle 1 Baseline Report (2026-12-25)
 
 - **Run Type:** Initial Baseline Seed
 - **Schema Version:** 2.0
