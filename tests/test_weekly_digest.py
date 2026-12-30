@@ -96,6 +96,11 @@ class TestFrontierIndexWeekly(unittest.TestCase):
         shutil.copytree(REPO_ROOT / "data", self.tmp / "data")
         shutil.copytree(REPO_ROOT / "assets", self.tmp / "assets")
         (self.tmp / "reports").mkdir(exist_ok=True)
+        # Isolate temp fixture from live published weekly state/output
+        for isolated in ("latest_weekly.json", "weekly_digest_state.json"):
+            p = self.tmp / "data" / isolated
+            if p.exists():
+                p.unlink()
         # Ensure fresh meta date relative to 2027-01-08 fixture (Fri, ISO 2027-W01)
         meta_p = self.tmp / "data" / "meta.json"
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
