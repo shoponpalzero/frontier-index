@@ -1,0 +1,114 @@
+name: Frontier Index Weekly
+
+on:
+  schedule:
+    # Friday 07:17 Asia/Dhaka (UTC+6 -> 01:17 UTC), 88-min buffer ahead of 08:45 Antigravity sync
+    - cron: "17 1 * * 5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Synthesize & preview without posting to GitHub Issues or committing"
+        required: false
+        default: false
+        type: boolean
+      force_republish:
+        description: "Re-synthesize current ISO week and update existing Issue comment in place"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: frontier-index-state
+  cancel-in-progress: false
+
+jobs:
+  weekly-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      GEMINI_WEEKLY_MODEL: ${{ vars.GEMINI_WEEKLY_MODEL || 'gemini-3.5-flash-lite' }}
+      GEMINI_WEEKLY_FALLBACK: ${{ vars.GEMINI_WEEKLY_FALLBACK || 'gemini-helium' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Run Frontier Index Weekly generator
+        id: run_weekly
+        run: |
+          set -o pipefail
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --dry-run --preview-out weekly_dry_run_preview.md"
+          fi
+          if [ "${{ inputs.force_republish }}" = "true" ]; then
+            FLAGS="$FLAGS --force-republish"
+          fi
+          python -u scripts/weekly_digest.py $FLAGS | tee weekly_output.log
+
+      - name: Upload dry-run Markdown preview artifact
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontier-index-weekly-preview
+          path: weekly_dry_run_preview.md
+          retention-days: 7
+
+      - name: Verify canonical core JSONs remain untouched & valid
+        run: python scripts/audit_json.py --mode all
+
+      - name: Write Job Summary
+        if: always()
+        run: |
+          echo "## Frontier Index Weekly Run" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f weekly_output.log ]; then
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat weekly_output.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f weekly_dry_run_preview.md ]; then
+            echo "### Dry-Run Digest Preview" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            cat weekly_dry_run_preview.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit & push isolated weekly artifacts to main
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "frontier-index-bot"
+          git config user.email "frontier-index-bot@users.noreply.github.com"
+          git add data/latest_weekly.json data/weekly_digest_state.json reports/*_weekly.md
+          if git diff --cached --quiet; then
+            echo "No weekly digest changes to commit."
+            exit 0
+          fi
+          # Note: omit [skip ci] so GitHub Pages branch deploy immediately publishes data/latest_weekly.json
+          git commit -m "chore(weekly): publish Frontier Index Updates weekly digest"
+          for i in 1 2 3; do
+            git fetch origin main && git rebase origin/main && git push origin main && exit 0
+            echo "Push attempt $i failed; retrying..."
+            sleep 3
+          done
+          exit 1
