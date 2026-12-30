@@ -202,18 +202,20 @@ class TestFrontierIndexWeekly(unittest.TestCase):
                 self.assertEqual(rc1, 0)
                 self.assertEqual(len(comments_store), 1)
                 self.assertIn("<!-- frontier-index-weekly:isoWeek=2027-W01 -->", comments_store[0]["body"])
-                self.assertIn("@shoponpalzero", comments_store[0]["body"])
+                self.assertNotIn("@shoponpalzero", comments_store[0]["body"])
 
                 latest = json.loads((self.tmp / "data" / "latest_weekly.json").read_text(encoding="utf-8"))
                 self.assertEqual(latest["isoWeek"], "2027-W01")
                 self.assertEqual(latest["revision"], 1)
                 self.assertEqual(latest["status"], "complete")
                 self.assertIn("#issuecomment-100", latest["githubIssueUrl"])
-                # Antigravity markdownChat MUST NOT use external Markdown image URLs (avoids 'Tap to load' & Mobile 'Preview unavailable')
+                # Antigravity markdownChat MUST have zero remote images and zero icon symbols (plain bold model names only)
                 self.assertNotIn("![", latest["markdownChat"])
                 self.assertNotIn("&amp;", latest["markdownChat"])
-                self.assertIn("❖ **Qwen", latest["markdownChat"])
-                self.assertIn("✳ **Claude", latest["markdownChat"])
+                for sym in ("◈", "✳", "◆", "❖", "✦"):
+                    self.assertNotIn(sym, latest["markdownChat"])
+                self.assertIn("- **Qwen 4.5** —", latest["markdownChat"])
+                self.assertIn("| **Coding & Autonomous Agents** | **Claude Opus 5.6** —", latest["markdownChat"])
                 self.assertTrue((self.tmp / "reports" / "2027-01-08_weekly.md").exists())
 
                 # 2) Second run same week -> idempotent skip, still 1 comment

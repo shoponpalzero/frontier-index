@@ -205,8 +205,7 @@ def render_inline_icon(
         return ""
 
     if surface == "chat":
-        glyph = CHAT_GLYPH_MAP.get(slug, "▪")
-        return f"{glyph} "
+        return ""
 
     light_url = f"{SITE_BASE_URL}/{light_rel}{suffix}"
     dark_url = f"{SITE_BASE_URL}/{dark_rel}{suffix}"
@@ -569,7 +568,7 @@ def render_digest_markdown(
 
 def build_github_comment_body(iso_week: str, markdown_github: str) -> str:
     marker = f"<!-- frontier-index-weekly:isoWeek={iso_week} -->"
-    return f"{marker}\n{markdown_github.rstrip()}\n\n<sub>{ISSUE_PING_HANDLE} · {iso_week}</sub>\n"
+    return f"{marker}\n{markdown_github.rstrip()}\n\n<sub>Frontier Index Weekly · {iso_week}</sub>\n"
 
 
 def _gh_headers(token: str) -> Dict[str, str]:
