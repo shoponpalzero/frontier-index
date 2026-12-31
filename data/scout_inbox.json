@@ -1,8 +1,46 @@
 {
   "schemaVersion": "2.0",
-  "lastScoutDate": "2026-12-28",
+  "lastScoutDate": "2026-12-31",
   "nextMergeDate": "2027-01-14",
   "signals": [
+    {
+      "id": "sig-2026-12-31-openbmb-minicpm-o-5-5",
+      "signal": "openbmb/MiniCPM-o-5_5",
+      "scoutDate": "2026-12-31",
+      "status": "Future-Watch",
+      "category": "Text, Copywriting & Reasoning",
+      "triggers": [
+        "Trending open-source model release on H…",
+        "Apache 2.0 license"
+      ],
+      "summary": "MiniCPM-o-5_5 is gaining significant community traction on Hugging Face with strong engagement and downloads.",
+      "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+    },
+    {
+      "id": "sig-2026-12-31-kimi-k3-2-flash-low",
+      "signal": "Kimi K3.2 Flash (Low)",
+      "scoutDate": "2026-12-31",
+      "status": "Inbox Pending Merge",
+      "category": "Text, Copywriting & Reasoning",
+      "triggers": [
+        "New model added to Artificial Analysis…"
+      ],
+      "summary": "Kimi K3.2 Flash (Low) debuts on Artificial Analysis as a competitive new entry in efficient reasoning models.",
+      "sourceUrl": "https://artificialanalysis.ai/models"
+    },
+    {
+      "id": "sig-2026-12-31-deepseek-v4-1-flash-1214-low",
+      "signal": "DeepSeek V4.1 Flash 1214 (Low)",
+      "scoutDate": "2026-12-31",
+      "status": "Inbox Pending Merge",
+      "category": "Text, Copywriting & Reasoning",
+      "triggers": [
+        "New top 45 model launch on Artificial A…",
+        "High performance low-cost tier"
+      ],
+      "summary": "DeepSeek has launched V4.1 Flash 1214 (Low), entering the top model rankings with strong intelligence metrics.",
+      "sourceUrl": "https://artificialanalysis.ai/models"
+    },
     {
       "id": "sig-2026-12-28-zyphra-zonos3-small",
       "signal": "Zyphra/ZONOS3-Small",

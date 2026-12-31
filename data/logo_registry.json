@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "lastSynced": "2026-12-30",
+  "lastSynced": "2026-12-31",
   "attribution": {
     "primary": {
       "name": "LobeHub Icons",
@@ -669,6 +669,7 @@
     }
   },
   "unresolvedModels": [
+    "openbmb/MiniCPM-o-5_5",
     "Zyphra/ZONOS3-Small",
     "neuphonic/neutts-mini-1",
     "TelegramMessenger/TinyASR",
