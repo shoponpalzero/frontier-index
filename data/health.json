@@ -1,6 +1,6 @@
 {
   "status": "healthy",
-  "lastRunAt": "2026-12-31T14:41:12Z",
+  "lastRunAt": "2027-01-01T15:05:42Z",
   "lastPipeline": "scout-3day",
   "degradedSources": [],
   "notes": "All configured sources healthy."

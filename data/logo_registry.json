@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "lastSynced": "2026-12-31",
+  "lastSynced": "2027-01-01",
   "attribution": {
     "primary": {
       "name": "LobeHub Icons",
@@ -232,9 +232,32 @@
       ],
       "slug": "kimi",
       "label": "Moonshot Kimi"
+    },
+    {
+      "match": [
+        "agnesai"
+      ],
+      "slug": "agnesai",
+      "label": "Agnesai"
     }
   ],
   "icons": {
+    "agnesai": {
+      "file": "assets/logos/agnesai.svg",
+      "label": "Agnesai",
+      "mode": "mono",
+      "source": "lobehub/lobe-icons@1.107.0/agnesai.svg",
+      "fetchedAt": "2027-01-01",
+      "lightFile": "assets/logos/agnesai.svg",
+      "darkFile": "assets/logos/dark/agnesai.svg",
+      "adaptiveFile": "assets/logos/adaptive/agnesai.svg",
+      "svgHash8": "203faabe",
+      "contrast": {
+        "light": 21.0,
+        "dark": 1.48,
+        "threshold": 3.0
+      }
+    },
     "alibaba": {
       "file": "assets/logos/alibaba.svg",
       "label": "Alibaba Cloud",

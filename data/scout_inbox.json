@@ -1,8 +1,21 @@
 {
   "schemaVersion": "2.0",
-  "lastScoutDate": "2026-12-31",
+  "lastScoutDate": "2027-01-01",
   "nextMergeDate": "2027-01-14",
   "signals": [
+    {
+      "id": "sig-2027-01-01-agnes-ai-agnes-3-1-flash",
+      "signal": "Agnes-AI/Agnes-3.1-Flash",
+      "scoutDate": "2027-01-01",
+      "status": "Future-Watch",
+      "category": "Coding & Autonomous Agents",
+      "triggers": [
+        "New trending release",
+        "Apache 2.0 license"
+      ],
+      "summary": "Agnes-AI released Agnes-3.1-Flash on Hugging Face, gaining strong community traction with 267 likes.",
+      "sourceUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+    },
     {
       "id": "sig-2026-12-31-openbmb-minicpm-o-5-5",
       "signal": "openbmb/MiniCPM-o-5_5",
